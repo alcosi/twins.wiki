@@ -1,6 +1,545 @@
+## Domains and business accounts
+
 ### domain
 * id
-* key  elpmee, ext_jira
-* business_account_initiator_featurer_id
+* key `elpmee, ext_jira`
+* business_account_initiator_featurer_id - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
 * business_account_initiator_params
 * description
+
+### domain_business_account
+one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
+* id
+* domain_id
+* business_account_id
+* permission_schema_id - global rights within the application. For example, the right to create a twin class 'project'
+* twinflow_schema_id - global twinflow schema linked to twin_class
+* twin_class_schema_id - global twin_class schema that is available on the system
+* created_at
+
+### business_account
+directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
+* id
+* name
+* owner_user_group_id - a group that includes business account owners. they have the highest rights
+
+### business_account_user
+employees of this business account (mapping is required to form the assigner list)
+* id
+* business_account_id
+* user_id
+
+### user
+* id
+
+### user_group
+* id
+* domain_id
+* business_account_id - null, if the domain level group
+* name
+* description
+
+### user_group_map
+* user_id
+* user_group_id
+* added_at
+* added_by_user_id
+
+## Twin core
+
+### twin_class 
+reference of twin classes. Created within the domain area. For example, for the elpmee domain, these will be: `PROJECT, TOOL, WORK, MATERIAL`
+* id
+* domain_id
+* key - a unique key within the domain. Some logic in the UI part can be attached to it, so it should not change arbitrarily
+* space - if true, then the twins of this class are the base abstractions for domain. For example Project for JIRA
+* name_i18n_id
+* description_i18n_id
+* created_by_user_id
+* created_at
+
+### twin_class_field - 
+sets of fields that twins of this class have
+* id
+* twin_class_id
+* key
+* name_i18n_id
+* description_i18n_id
+* field_typer_featurer_id (textfield, textarea, datarange, timerange, datatimerange, sharedfield и т.д.)
+* field_typer_params
+* view_permission_id - if you need permission to view
+* edit_permission_id - if you need permission to edit
+
+### twin
+* id
+* external_id
+* created_by_user_id
+* assigner_user_id
+* twin_class_id
+* business_account_id - twins belong to business accounts. For example, `scaffolding` would be owned by `BuilThemUp Comp.`. Thus, when entering the company section, only its twins will be visible
+* twin_status_id
+* name
+* description
+* created_at
+
+### twin_field - 
+field values ​​for the class
+* id
+* twin_id
+* twin_class_field_id
+* value
+
+### twin_field_history
+* id
+* twin_field_id
+* author_user_id
+* old_value
+* new_value
+* changed_at
+
+### twin_comment
+* id
+* twin_id
+* created_by_user_id
+* text
+* created_at
+* changed_at
+
+### twin_attachment
+* id
+* twin_id
+* twinflow_transition_transition_id - if the attachment was added during the transition
+* storage_link
+* view_permission_id - if you need permission to edit
+* created_by_user_id
+* created_at
+
+### twin_status
+* id
+* twins_class_id
+* name_i18n_id
+
+### twin_status_group
+* id
+* domain_id
+* key
+* name
+* description
+
+### twin_status_group_map - 
+A status can belong to several groups at once. this will allow more flexible filtering of twins
+* id
+* twin_status_id
+* twin_status_group_id
+
+### twin_alias - 
+aliases to identify twins. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
+* twin_id
+* business_account_id - UNIQ
+* alias - UNIQ
+* created_at
+
+### twinflow - 
+a directory of workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
+* id
+* twin_class_id
+* name
+* description
+
+### twinflow_transition - 
+transitions between statuses within twinflow
+* id
+* twinflow_id
+* name_i18n_id
+* src_twin_status_id
+* dst_twin_status_id
+* screen_id
+* permission_id - if you need permission for transition
+* created_at
+
+### twinflow_transition_validator
+* id
+* twinflow_transition_id
+* order
+* transition_validator_featurer_id
+* transition_validator_params
+
+### twinflow_transition_trigger
+* id
+* twinflow_transition_id
+* order
+* transition_trigger_featurer_id
+* transition_trigger_params
+
+### twinflow_schema
+schemes for grouping processes. Allows you to share settings between spaces
+* id
+* domain_id
+* business_account_id - null if the schema is domain-wide
+* name
+* descrption
+* created_by_user_id
+* created_at
+
+### twinflow_schema_map
+* id
+* twinflow_schema_id
+* twin_class_id
+* twinflow_id
+
+### twinlink - 
+directory of links between classes of twins
+* id
+* domain_id
+* src_twin_class_id - the class from which the link is made
+* dst_twin_class_id - the class to which the link is made
+* forward_name_i18n_id - the name of the relationship, when displayed in the source twin
+* backward_name_i18n_id - the name of the relationship, when displayed in the destination twin
+* twinlink_type_id
+* twinlink_validator_featurer_id
+* twinlink_validator_params
+* twinlink_trigger_featurer_id
+* twinlink_trigger_params
+
+### twinlink_validator
+* id
+* twinlink_id
+* order
+* twinlink_validator_featurer_id
+* twinlink_validator_params
+
+### twinlink_trigger
+* id
+* twinlink_id
+* order
+* twinlink_trigger_featurer_id
+* twinlink_trigger_params
+
+### twinlink_type
+* id
+    * OneToOne
+    * OneToMany
+    * OneToManyMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
+    * OneToManySpace - same as OneToManyMandatory, only forward_twin_class_id should be space. Thus, the Permission scheme specified for space will propagate to the associated twin. For backward_twin_class_id there can be only one relationship of type OneToManySpace, because one twin cannot enter several spaces at once (the ability to determine permission_schema and twinflow_schema will be lost)
+    * ManyToMany
+
+### twinlink_map
+* id
+* src_twin_id
+* dst_twin_id
+* twinlink_id
+* created_at
+* created_by_user_id
+
+### twinlink_tree 
+directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
+* id
+* domain_id
+* name
+* root_twin_class_id - the root class where the tree starts
+
+### twinlink_tree_node
+* id
+* twinlink_tree_id
+* depth
+* twinlink_id
+
+### twin_label
+* id
+* business_account_id
+* key
+
+### twin_label_map
+* twin_id
+* twin_label_id
+* created_at
+
+### twin_watcher
+* id
+* twin_id
+* watcher_user_id
+* added_at
+
+### twin_work - встроенный time-треккинг
+* id
+* twin_id
+* logged_at
+* author_user_id
+* time_spent
+
+### twin_class_schema - 
+schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
+* id
+* domain_id
+* name
+* description
+
+### twin_class_schema_map
+* id
+* twin_class_schema_id
+* twin_class_id
+
+### twin_alias_counter 
+* id
+* twin_class_id
+* business_account_id - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
+* alias_counter
+
+### space
+all twins for which twin_class is marked as space = true must be in this table. For example, all twins projects in JIRA. Space allows you to set permission_schema and twinflow_schema for related twins. For example, there is a twin PRJ-12 (Hutkigrosh project). It belongs to the twin_class PRJ (projects), which has space = true. In the space table there will be a link to this twin. And it will be possible to bind rights and process schemes for it. Now if for twin_class = BUG a twin_link to twin_class = PRJ is created, and the link type is OneToManySpace, then all bug twins will have to be linked to some PRJ project. For them, the permission_schema and twinflow_schema of the specific project will apply, not the global ones.
+* twin_id - every space is a twin, but not every twin is a space
+* key* - key to generate additional in-space identifiers (to be stored in the twin_alias table). For example, if for PRJ-12 (_project HutkiGrosh_) you specify key = HUTKI here, then BUG-435 attached to this space will receive an additional identifier HUTKI-42 (like issues in JIRA projects). It is important to ensure the uniqueness of the key for business_account
+* permission_schema_id
+* twinflow_schema_id
+* twin_class_schema_id
+* alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
+
+### space_role - 
+there may be different roles for different twin_classes. For example, PROJECT in elpmee may have the `foreman`_ role, and PROJECT in ext-jira may have the `project-manager` or `QA` role
+* id
+* twin_class_id - so that for each class you can create your own roles and show a filtered list when assigned
+* business_account_id - null if the role is global for all business accounts
+* name
+* description
+
+### space_role_user
+* id
+* twin_id
+* space_role_id
+* user_id
+
+### space_role_user_group
+* id
+* twin_id
+* space_role_id
+* user_group_id
+
+
+## **UI**
+
+### widget
+a directory of widgets that can be used to display data on a twin. The logic for displaying the widget on the client is bound to key.
+* id
+* key (`DescriptionList, RichTextPanel, LinksTable`)
+* access_order - AllowDeny/DenyAllow
+* widget_data_grabber_featurer_id
+* name
+* description
+
+### widget_access
+for which classes twin is suitable. Accessibility is set by analogy with the order-allow-deny directives from htaccess
+* id
+* widget_id
+* access_rule (Allow/Deny)
+* twin_class_id - null для всех
+
+### view
+view directory. When viewing twin, the user is shown a view with a set of widgets connected to it. Widgets are grouped into tabs for convenience.
+* id
+* key
+* access_order - AllowDeny/DenyAllow
+* name
+* description
+
+### view_tab
+Each view_tab has a layout associated with it, which defines the layout and channel for which this view fits.
+* id
+* view_id
+* logo
+* name_i18n_id
+* order
+* view_layout_id
+* key
+* name
+* description
+
+### view_tab_override - 
+**override** pattern. When for a certain channel it is necessary to override part of the view_tab settings. Override is useful when there are minor differences between web and mobile, for example only in view_layout.
+* id
+* override_view_tab_id
+* override_for_channel_id
+* override_eclipse - if view_tab needs to be completely hidden for some channel
+* logo
+* name_i18n_id
+* order
+* view_layout_id
+* key
+* name
+* description
+
+### view_tab_layout 
+for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
+* id
+* channel_id (`mobile, web`)
+* key (`OneColumn, TwoColumn, ThreeColumn, LeftSidebar, RightSidebar, TwoColumnFirstTabbed`)
+
+### view_layout_position
+* id
+* view_layout_id
+* key (FirstColumn, SecondColumn, ThirdColumn)
+
+### view_widget 
+widget settings on views
+* id
+* view_tab_id
+* view_layout_position_id
+* in_postition_order
+* name
+* color
+* widget_id
+* widget_data_grabber_params
+
+### view_widget_override 
+**override** pattern. When for a certain channel it is necessary to override part of the view_widget settings. Override is useful if there are minor differences between web and mobile, for example, in the set of columns in a table widget
+* id
+* override_view_widget_id
+* override_for_channel_id
+* override_eclipse
+* view_layout_position_id
+* in_position_order
+* name
+* color
+* widget_data_grabber_params
+
+### view_access 
+which twin classes are suitable for view . There may be universal views that will fit different classes. Or the default view. Accessibility is set by analogy with the order-allow-deny directives from htaccess
+* id
+* view _id
+* access_rule (Allow/Deny)
+* twin_class_id - null для всех
+
+### screen
+* id
+* key
+* domain_id
+* name
+* description
+
+### screen_fields
+* screen_id
+* twin_class_field_id
+* order
+
+
+## Internationalization
+
+### i18n
+* id
+* domain_id
+* name
+* key
+* i18n_type_id
+
+### i18n_locale
+* locale
+* name
+* active
+
+### i18n_translation
+* i18n_id
+* locale
+* translation
+* usage_counter
+
+### i18n_translation_bin
+for storing binary translation data, such as pictures
+* i18n_id
+* locale
+* translation
+
+### i18n_type
+* id
+* locale
+
+## Featurers
+
+### featurer
+* id
+* featurer_type_id
+* class
+* name
+* description
+
+### featurer_type
+* id
+* name
+* description
+
+### featurer_param
+* featurer_id
+* key
+* featurer_param_type_id
+* injectable
+* order
+* name
+* description
+
+### featurer_param_type
+* id
+* regexp
+* example
+* description
+
+### featurer_injections
+* id
+* injector_featurer_id
+* injector_params
+* description
+
+ 
+## Permissions
+Notes:
+1. When creating a new twin_class, a new permission_group is automatically created and CRUDT (create/read/update/delete/transition) permissions in permission table. For example, if domain_owner creates twin_class=WORK permissions will be created: WORK_CREATE, WORK_READ, WORK_UPDATE, WORK_DELETE, WORK_TRANSITION
+1. permission_group can be
+    1. global level
+    2. domain level
+    3. twin_class/twin_transition level (basic CRUDT from the first example or SPRINT_RELEASE for example)
+
+### permission
+permission guide   
+* id
+* key `comment_add, comment_delete, tool_add, tool_read, work_delete, watcher_add, twin_field_edit`
+* permission_group_id `comment, attachment, watcher, twin, twin_field`
+* name
+* description
+
+### permission_group
+* id `comment, attachment, tool, watcher, twin, twin_field`
+* domain_id `elpmee, global, ext-jira`
+* twin_class_id `none, work, project, tool`
+* name
+
+### permission_schema 
+schemes for grouping permissions. Allows you to share settings between spaces
+* id
+* domain_id
+* business_account_id - 0, если схема общая для домена
+* name
+* descrption
+
+### permission_schema_user
+linking users to rights within a schema
+* id
+* permission_schema_id
+* permission_id
+* user_id
+* granted_at
+* granted_by_user_id
+
+### permission_schema_user_group
+linking user groups to rights within a schema
+* id
+* permission_schema_id
+* permission_id
+* user_group_id
+* granted_at
+* granted_by_user_id
+
+### permission_schema_space_roles
+linking space-roles to rights within the scheme
+* id
+* permission_schema_id
+* permission_id
+* space_role_id `worker, developer, QA`
+* granted_at
+* granted_by_user_id
