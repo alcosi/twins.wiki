@@ -76,13 +76,22 @@ reference of twin classes. Created within the domain area. For example, for the 
 * domain_id
 * key - a unique key within the domain. Some logic in the UI part can be attached to it, so it should not change arbitrarily
 * space - if true, then the twins of this class are the base abstractions for domain. For example Project for JIRA
+* abstract - if true, then not twin of given class can be created. Abstract classes must be exteded
+* head_twin_class_id - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
+* extends_twin_class_id - link to exteds class. All fields and links will be valid for current class. 
 * name_i18n_id
 * description_i18n_id
+* logo
 * created_by_user_id
 * created_at
+* twin_class_owner_type_id - each class can be ownere either by domainUser, either by domainBusinessAccount
+* domain_alias_counter - counter is used for generatig twin alise on domain level
+
+### twin_class_owner_type
+* id
 
 ### twin_class_field - 
-sets of fields that twins of this class have
+sets of fields that twins of giver class have
 * id
 * twin_class_id
 * key
@@ -92,18 +101,21 @@ sets of fields that twins of this class have
 * field_typer_params
 * view_permission_id - if you need permission to view
 * edit_permission_id - if you need permission to edit
+* required
 
 ### twin
 * id
-* external_id
-* created_by_user_id
-* assigner_user_id
 * twin_class_id
-* business_account_id - twins belong to business accounts. For example, `scaffolding` would be owned by `BuilThemUp Comp.`. Thus, when entering the company section, only its twins will be visible
+* head_twin_id
+* external_id
 * twin_status_id
 * name
 * description
+* created_by_user_id
+* assigner_user_id
 * created_at
+* owner_business_account_id - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
+* owner_user_id - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### twin_field - 
 field values ​​for the class
