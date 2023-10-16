@@ -380,6 +380,31 @@ there may be different roles for different twin_classes. For example, PROJECT in
 * created_at
 * created_by_user_id
 
+### data_list
+common storage for all kinds of lists
+* id
+* name
+* description
+* updated_at
+* domain_id
+* key
+* attribute_1_key
+* attribute_2_key
+* attribute_3_key
+* attribute_4_key
+
+### data_list_options
+* id
+* data_list_id
+* option
+* option_i18n_id
+* icon
+* disabled
+* attribute_1_value
+* attribute_2_value
+* attribute_3_value
+* attribute_4_value
+
 
 ## **UI**
 
@@ -393,52 +418,52 @@ a directory of widgets that can be used to display data on a twin. The logic for
 * widget_accessor_featurer_id - a **featurer** which is used to check if current widget accessible for given twin_class
 * widget_accessor_params
 
-### view
-view directory. When viewing twin, the user is shown a view with a set of widgets connected to it. Widgets are grouped into tabs for convenience.
+### card
+card directory. When viewing twin, the user is shown a card with a set of widgets connected to it. Widgets are grouped into tabs for convenience.
 * id
 * key
 * access_order - AllowDeny/DenyAllow
 * name
 * description
 
-### view_tab
-Each view_tab has a layout associated with it, which defines the layout and channel for which this view fits.
+### card_tab
+Each card_tab has a layout associated with it, which defines the layout and channel for which this card fits.
 * id
-* view_id
+* card_id
 * logo
 * order
-* view_tab_layout_id
+* card_tab_layout_id
 * key
 * name_i18n_id
 
-### view_tab_override - 
-**override** pattern. When for a certain channel it is necessary to override part of the view_tab settings. Override is useful when there are minor differences between web and mobile, for example only in view_layout.
+### card_tab_override - 
+**override** pattern. When for a certain channel it is necessary to override part of the card_tab settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
 * id
-* override_view_tab_id
+* override_card_tab_id
 * override_for_channel_id
-* override_eclipse - if view_tab needs to be completely hidden for some channel
+* override_eclipse - if card_tab needs to be completely hidden for some channel
 * logo
 * order
-* view_tab_layout_id
+* card_tab_layout_id
 * name_i18n_id
 
 
-### view_tab_layout 
+### card_tab_layout 
 for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
 * id
 * channel_id (`mobile, web`)
 * key (`OneColumn, TwoColumn, ThreeColumn, LeftSidebar, RightSidebar, TwoColumnFirstTabbed`)
 
-### view_layout_position
+### card_layout_position
 * id
-* view_layout_id
+* card_layout_id
 * key (FirstColumn, SecondColumn, ThirdColumn)
 
-### view_widget 
-widget settings on views
+### card_widget 
+widget settings on card
 * id
-* view_tab_id
-* view_layout_position_id
+* card_tab_id
+* card_layout_position_id
 * in_postition_order
 * name
 * color
