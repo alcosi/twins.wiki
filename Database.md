@@ -2,19 +2,26 @@
 
 ### domain
 * id
-* key `elpmee, ext_jira`
+* key `elpmee, ext_jira, alcosi`
 * business_account_initiator_featurer_id - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
 * business_account_initiator_params
+* token_handler_featurer_id - a **featurer** that handles AuthTokens from API requests and validates it
+* token_handler_params
+* user_group_manager_featurer_id - a **featurer** that manage user add/delete requests in domain
+* permission_schema_id - global domain permission schema. Will be used for out-of-business-account requests 
+* twinflow_schema_id - global domain twinflow schema. Will be used for out-of-business-account requests 
+* twin_class_schema_id - global domain twin_class schema. Will be used for out-of-business-account requests 
 * description
+
 
 ### domain_business_account
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
 * domain_id
 * business_account_id
-* permission_schema_id - global rights within the application. For example, the right to create a twin class 'project'
-* twinflow_schema_id - global twinflow schema linked to twin_class
-* twin_class_schema_id - global twin_class schema that is available on the system
+* permission_schema_id - Permission schema inside business account. For example, the right to create a twin class 'project'
+* twinflow_schema_id - Twinflow schema inside business account
+* twin_class_schema_id - TwinClass schema inside business account
 * created_at
 
 ### business_account
@@ -22,26 +29,42 @@ directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid 
 * id
 * name
 * owner_user_group_id - a group that includes business account owners. they have the highest rights
+* created_at
 
 ### business_account_user
 employees of this business account (mapping is required to form the assigner list)
 * id
 * business_account_id
 * user_id
+* created_at
 
 ### user
+Only basic information. Detailed user profile is handeled by exteral user managment service
 * id
+* name
+* email
+* avatar
+* created_at
 
 ### user_group
 * id
+* user_group_type_id
 * domain_id
 * business_account_id - null, if the domain level group
 * name
 * description
 
+### user_group_type
+* id
+* name
+* slugger_handler_featurer_id - a **featurer** that checks current group db config and manages user entering/exiting
+* slugger_handler_params
+
 ### user_group_map
-* user_id
+* id
 * user_group_id
+* business_account_id
+* user_id
 * added_at
 * added_by_user_id
 
