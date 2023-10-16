@@ -360,20 +360,25 @@ there may be different roles for different twin_classes. For example, PROJECT in
 * id
 * twin_class_id - so that for each class you can create your own roles and show a filtered list when assigned
 * business_account_id - null if the role is global for all business accounts
-* name
-* description
+* key
+* name_i18n_id
+* description_i18n_id
 
 ### space_role_user
 * id
 * twin_id
 * space_role_id
 * user_id
+* created_at
+* created_by_user_id
 
 ### space_role_user_group
 * id
 * twin_id
 * space_role_id
 * user_group_id
+* created_at
+* created_by_user_id
 
 
 ## **UI**
@@ -382,17 +387,11 @@ there may be different roles for different twin_classes. For example, PROJECT in
 a directory of widgets that can be used to display data on a twin. The logic for displaying the widget on the client is bound to key.
 * id
 * key (`DescriptionList, RichTextPanel, LinksTable`)
-* access_order - AllowDeny/DenyAllow
 * widget_data_grabber_featurer_id
 * name
 * description
-
-### widget_access
-for which classes twin is suitable. Accessibility is set by analogy with the order-allow-deny directives from htaccess
-* id
-* widget_id
-* access_rule (Allow/Deny)
-* twin_class_id - null для всех
+* widget_accessor_featurer_id - a **featurer** which is used to check if current widget accessible for given twin_class
+* widget_accessor_params
 
 ### view
 view directory. When viewing twin, the user is shown a view with a set of widgets connected to it. Widgets are grouped into tabs for convenience.
@@ -407,12 +406,10 @@ Each view_tab has a layout associated with it, which defines the layout and chan
 * id
 * view_id
 * logo
-* name_i18n_id
 * order
-* view_layout_id
+* view_tab_layout_id
 * key
-* name
-* description
+* name_i18n_id
 
 ### view_tab_override - 
 **override** pattern. When for a certain channel it is necessary to override part of the view_tab settings. Override is useful when there are minor differences between web and mobile, for example only in view_layout.
@@ -421,12 +418,10 @@ Each view_tab has a layout associated with it, which defines the layout and chan
 * override_for_channel_id
 * override_eclipse - if view_tab needs to be completely hidden for some channel
 * logo
-* name_i18n_id
 * order
-* view_layout_id
-* key
-* name
-* description
+* view_tab_layout_id
+* name_i18n_id
+
 
 ### view_tab_layout 
 for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
@@ -568,7 +563,9 @@ permission guide
 * id `comment, attachment, tool, watcher, twin, twin_field`
 * domain_id `elpmee, global, ext-jira`
 * twin_class_id `none, work, project, tool`
+* key
 * name
+* descrption
 
 ### permission_schema 
 schemes for grouping permissions. Allows you to share settings between spaces
@@ -577,6 +574,8 @@ schemes for grouping permissions. Allows you to share settings between spaces
 * business_account_id - 0, если схема общая для домена
 * name
 * descrption
+* created_at
+* created_by_user_id
 
 ### permission_schema_user
 linking users to rights within a schema
