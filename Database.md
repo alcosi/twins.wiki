@@ -148,11 +148,15 @@ field values ​​for the class
 * view_permission_id - if you need permission to edit
 * created_by_user_id
 * created_at
+* external_id
+* title
+* description
 
 ### twin_status
 * id
 * twins_class_id
 * name_i18n_id
+* description_i18n_id
 
 ### twin_status_group
 * id
@@ -167,10 +171,19 @@ A status can belong to several groups at once. this will allow more flexible fil
 * twin_status_id
 * twin_status_group_id
 
-### twin_alias - 
-aliases to identify twins. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
-* twin_id
+### twin_business_account_alias
+aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
+* id
 * business_account_id - UNIQ
+* twin_id
+* alias - UNIQ
+* created_at
+
+### twin_domain_alias
+aliases to identify twins inside domain. Alias ​​is unique within a domain.
+* id
+* domain_id - UNIQ
+* twin_id
 * alias - UNIQ
 * created_at
 
