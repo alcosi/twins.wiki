@@ -24,6 +24,12 @@ one business account (legal person) can be connected to different domains (altho
 * twin_class_schema_id - TwinClass schema inside business account
 * created_at
 
+### domain_user
+* id
+* domain_id
+* user_id
+* created_at
+
 ### business_account
 directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
 * id
@@ -188,11 +194,14 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * created_at
 
 ### twinflow - 
-a directory of workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
+workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
 * id
 * twin_class_id
 * name
 * description
+* created_at
+* created_by_user_id
+* initial_twin_status_id
 
 ### twinflow_transition - 
 transitions between statuses within twinflow
@@ -204,6 +213,7 @@ transitions between statuses within twinflow
 * screen_id
 * permission_id - if you need permission for transition
 * created_at
+* created_by_user_id
 
 ### twinflow_transition_validator
 * id
@@ -235,43 +245,40 @@ schemes for grouping processes. Allows you to share settings between spaces
 * twin_class_id
 * twinflow_id
 
-### twinlink - 
-directory of links between classes of twins
+### link - 
+links between classes of twins
 * id
 * domain_id
 * src_twin_class_id - the class from which the link is made
 * dst_twin_class_id - the class to which the link is made
 * forward_name_i18n_id - the name of the relationship, when displayed in the source twin
 * backward_name_i18n_id - the name of the relationship, when displayed in the destination twin
-* twinlink_type_id
-* twinlink_validator_featurer_id
-* twinlink_validator_params
-* twinlink_trigger_featurer_id
-* twinlink_trigger_params
+* link_type_id
+* created_by_user_id
+* created_at
 
-### twinlink_validator
+### link_validator
 * id
-* twinlink_id
+* link_id
 * order
-* twinlink_validator_featurer_id
-* twinlink_validator_params
+* link_validator_featurer_id
+* link_validator_params
 
-### twinlink_trigger
+### link_trigger
 * id
-* twinlink_id
+* link_id
 * order
-* twinlink_trigger_featurer_id
-* twinlink_trigger_params
+* link_trigger_featurer_id
+* link_trigger_params
 
-### twinlink_type
+### link_type
 * id
     * OneToOne
-    * OneToMany
-    * OneToManyMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
-    * OneToManySpace - same as OneToManyMandatory, only forward_twin_class_id should be space. Thus, the Permission scheme specified for space will propagate to the associated twin. For backward_twin_class_id there can be only one relationship of type OneToManySpace, because one twin cannot enter several spaces at once (the ability to determine permission_schema and twinflow_schema will be lost)
+    * ManyToOne
+    * ManyToOneMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
     * ManyToMany
 
-### twinlink_map
+### twin_link
 * id
 * src_twin_id
 * dst_twin_id
@@ -279,16 +286,16 @@ directory of links between classes of twins
 * created_at
 * created_by_user_id
 
-### twinlink_tree 
+### link_tree 
 directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
 * id
 * domain_id
 * name
 * root_twin_class_id - the root class where the tree starts
 
-### twinlink_tree_node
+### link_tree_node
 * id
-* twinlink_tree_id
+* link_tree_id
 * depth
 * twinlink_id
 
@@ -296,11 +303,14 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * id
 * business_account_id
 * key
+* created_at
+* created_by_user_id
 
 ### twin_label_map
 * twin_id
 * twin_label_id
 * created_at
+* created_by_user_id
 
 ### twin_watcher
 * id
@@ -313,7 +323,7 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * twin_id
 * logged_at
 * author_user_id
-* time_spent
+* minutes_spent
 
 ### twin_class_schema - 
 schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
@@ -321,13 +331,15 @@ schemas for grouping class types. Allows you to limit the set of twin classes th
 * domain_id
 * name
 * description
+* created_at
+* created_by_user_id
 
 ### twin_class_schema_map
 * id
 * twin_class_schema_id
 * twin_class_id
 
-### twin_alias_counter 
+### twin_business_account_alias_counter 
 * id
 * twin_class_id
 * business_account_id - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
@@ -340,7 +352,8 @@ all twins for which twin_class is marked as space = true must be in this table. 
 * permission_schema_id
 * twinflow_schema_id
 * twin_class_schema_id
-* alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
+* domain_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
+* business_account_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
 
 ### space_role - 
 there may be different roles for different twin_classes. For example, PROJECT in elpmee may have the `foreman`_ role, and PROJECT in ext-jira may have the `project-manager` or `QA` role
