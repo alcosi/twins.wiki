@@ -1,6 +1,6 @@
 ## Domains and business accounts
 
-### <p id="domain">domain</p>
+### [[#domain|domain]]
 * id
 * key `elpmee, ext_jira, alcosi`
 * business_account_initiator_featurer_id - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
@@ -17,7 +17,7 @@
 ### domain_business_account
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
-* <a href="#domain">domain_id</a>
+* domain_id
 * business_account_id
 * permission_schema_id - Permission schema inside business account. For example, the right to create a twin class 'project'
 * twinflow_schema_id - Twinflow schema inside business account
