@@ -1,6 +1,6 @@
 ## Domains and business accounts
 
-### [[domain]]
+### [[#domain]]
 
 * id
 * key `elpmee, ext_jira, alcosi`
@@ -535,7 +535,7 @@ for storing binary translation data, such as pictures
 
 ## Featurers
 
-### [[featurer]]
+### [[#featurer]]
 * id
 * featurer_type_id
 * class
