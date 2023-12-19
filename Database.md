@@ -14,7 +14,7 @@
 * [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
 * [twinflow_schema_id](#twinflow_schema) - global domain twinflow schema. Will be used for out-of-business-account requests 
 * [twin_class_schema_id](#twin_class_schema) - global domain twin_class schema. Will be used for out-of-business-account requests
-* [business_account_template_twin_id](#twin) - 
+* [business_account_template_twin_id](#twin) - если нет fk у поля как например в user_group_manager_featurer_id но он же все равно хранит featurer_id
 * created_at
 
 
