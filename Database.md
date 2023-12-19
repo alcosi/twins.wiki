@@ -12,9 +12,9 @@
 * user_group_manager_featurer_id - a **featurer** that manage user add/delete requests in domain
 * user_group_manager_params - 
 * [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
-* twinflow_schema_id - global domain twinflow schema. Will be used for out-of-business-account requests 
-* twin_class_schema_id - global domain twin_class schema. Will be used for out-of-business-account requests
-* business_account_template_twin_id - 
+* [twinflow_schema_id](#twinflow_schema) - global domain twinflow schema. Will be used for out-of-business-account requests 
+* [twin_class_schema_id](#twin_class_schema) - global domain twin_class schema. Will be used for out-of-business-account requests
+* [business_account_template_twin_id](#) - 
 * created_at
 
 
@@ -233,7 +233,7 @@ transitions between statuses within twinflow
 * transition_trigger_featurer_id
 * transition_trigger_params
 
-### twinflow_schema
+### [[twinflow_schema|#twinflow_schema]]
 schemes for grouping processes. Allows you to share settings between spaces
 * id
 * domain_id
@@ -329,7 +329,7 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * author_user_id
 * minutes_spent
 
-### twin_class_schema - 
+### [[twin_class_schema|#twin_class_schema]] - 
 schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
 * id
 * domain_id
