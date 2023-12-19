@@ -26,8 +26,7 @@ one business account (legal person) can be connected to different domains (altho
 * created_at
 
 ### domain_user
-* id
-[Go to domain](https://github.com/alcosi/twins/wiki/Database#domain)
+* [id](#domain)
 * domain_id
 * user_id
 * created_at
