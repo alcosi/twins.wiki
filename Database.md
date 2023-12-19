@@ -8,11 +8,14 @@
 * business_account_initiator_params - Описать какой тип данных и для чего харнится в этой ячейке?
 * description - Нужно ли описывать очевидные названия?
 * [token_handler_featurer_id](#featurer) - a **featurer** that handles AuthTokens from API requests and validates it
-* token_handler_params
+* token_handler_params - А если не понимаю что тут должно храниться и примеров нет?
 * user_group_manager_featurer_id - a **featurer** that manage user add/delete requests in domain
-* permission_schema_id - global domain permission schema. Will be used for out-of-business-account requests 
+* user_group_manager_params - 
+* [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
 * twinflow_schema_id - global domain twinflow schema. Will be used for out-of-business-account requests 
-* twin_class_schema_id - global domain twin_class schema. Will be used for out-of-business-account requests 
+* twin_class_schema_id - global domain twin_class schema. Will be used for out-of-business-account requests
+* business_account_template_twin_id - 
+* created_at
 
 
 ### domain_business_account
@@ -593,7 +596,7 @@ permission guide
 * name
 * descrption
 
-### permission_schema 
+### [[permission_schema|#permission_schema]] 
 schemes for grouping permissions. Allows you to share settings between spaces
 * id
 * domain_id
