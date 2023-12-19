@@ -535,7 +535,7 @@ for storing binary translation data, such as pictures
 
 ## Featurers
 
-### [[#featurer]]
+### [[featurer|#featurer]]
 * id
 * featurer_type_id
 * class
