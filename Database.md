@@ -4,7 +4,7 @@
 
 * id
 * key `elpmee, ext_jira, alcosi`
-* business_account_initiator_featurer_id - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
+* [business_account_initiator_featurer_id](#feature) - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
 * business_account_initiator_params
 * token_handler_featurer_id - a **featurer** that handles AuthTokens from API requests and validates it
 * token_handler_params
@@ -535,7 +535,7 @@ for storing binary translation data, such as pictures
 
 ## Featurers
 
-### featurer
+### [[featurer]]
 * id
 * featurer_type_id
 * class
