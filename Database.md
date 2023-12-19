@@ -1,6 +1,6 @@
 ## Domains and business accounts
 
-### [[domain|domain1]]
+### [[domain]]
 
 * id
 * key `elpmee, ext_jira, alcosi`
@@ -26,8 +26,8 @@ one business account (legal person) can be connected to different domains (altho
 * created_at
 
 ### domain_user
-* [id](#domain)
-* domain_id
+* id
+* [domain_id](#domain)
 * user_id
 * created_at
 
