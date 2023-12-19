@@ -329,7 +329,7 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * author_user_id
 * minutes_spent
 
-### [[twin_class_schema|#twin_class_schema]] - 
+### [[twin_class_schema|#twin_class_schema]] 
 schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
 * id
 * domain_id
