@@ -1,6 +1,7 @@
 ## Domains and business accounts
 
 ### [[#domain|domain]]
+
 * id
 * key `elpmee, ext_jira, alcosi`
 * business_account_initiator_featurer_id - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
@@ -26,6 +27,7 @@ one business account (legal person) can be connected to different domains (altho
 
 ### domain_user
 * id
+[Go to domain](https://github.com/alcosi/twins/wiki/Database#domain)
 * domain_id
 * user_id
 * created_at
