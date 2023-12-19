@@ -5,8 +5,8 @@
 * id
 * key `elpmee, ext_jira, alcosi`
 * [business_account_initiator_featurer_id](#featurer) - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
-* business_account_initiator_params - Описать какой тип данных и для чего харнится в этой ячейке
-* description
+* business_account_initiator_params - Описать какой тип данных и для чего харнится в этой ячейке?
+* description - Нужно ли описывать очевидные названия?
 * [token_handler_featurer_id](#featurer) - a **featurer** that handles AuthTokens from API requests and validates it
 * token_handler_params
 * user_group_manager_featurer_id - a **featurer** that manage user add/delete requests in domain
