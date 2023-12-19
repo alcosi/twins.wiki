@@ -1,6 +1,6 @@
 ## Domains and business accounts
 
-### [[domain|#domain]]
+### [[domain|domain1]]
 
 * id
 * key `elpmee, ext_jira, alcosi`
