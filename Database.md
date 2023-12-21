@@ -6,16 +6,16 @@
 * key `elpmee, ext_jira, alcosi`
 * [business_account_initiator_featurer_id](#featurer) - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
 * business_account_initiator_params
-* description
 * [token_handler_featurer_id](#featurer) - a **featurer** that handles AuthTokens from API requests and validates it
 * token_handler_params
-* user_group_manager_featurer_id - a **featurer** that manage user add/delete requests in domain
+* [user_group_manager_featurer_id](#featurer) - a **featurer** that manage user add/delete requests in domain
 * user_group_manager_params
 * [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
 * [twinflow_schema_id](#twinflow_schema) - global domain twinflow schema. Will be used for out-of-business-account requests 
 * [twin_class_schema_id](#twin_class_schema) - global domain twin_class schema. Will be used for out-of-business-account requests
 * [business_account_template_twin_id](#twin)
 * created_at
+* description
 
 
 ### domain_business_account
