@@ -21,11 +21,11 @@
 ### [[domain_business_account|#domain_business_account]]
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
-* domain_id
-* business_account_id
-* permission_schema_id - Permission schema inside business account. For example, the right to create a twin class 'project'
-* twinflow_schema_id - Twinflow schema inside business account
-* twin_class_schema_id - TwinClass schema inside business account
+* [domain_id](#domain)
+* [business_account_id](#business_account)
+* [permission_schema_id](#permission_schema) - Permission schema inside business account. For example, the right to create a twin class 'project'
+* [twinflow_schema_id](#twinflow_schema) - Twinflow schema inside business account
+* [twin_class_schema_id](#twin_class_schema) - TwinClass schema inside business account
 * created_at
 
 ### domain_user
