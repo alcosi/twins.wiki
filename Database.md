@@ -28,27 +28,27 @@ one business account (legal person) can be connected to different domains (altho
 * [twin_class_schema_id](#twin_class_schema) - TwinClass schema inside business account
 * created_at
 
-### domain_user
+### [[domain_user|#domain_user]]
 * id
 * [domain_id](#domain)
 * [user_id](#user)
 * created_at
 
-### business_account
+### [[business_account|#business_account]]
 directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
 * id
 * name
-* owner_user_group_id - a group that includes business account owners. they have the highest rights
+* [owner_user_group_id](#owner_user_group) - a group that includes business account owners. they have the highest rights
 * created_at
 
-### business_account_user
+### [[business_account_user|#business_account_user]]
 employees of this business account (mapping is required to form the assigner list)
 * id
-* business_account_id
-* user_id
+* [business_account_id](#business_account)
+* [user_id}(#user)
 * created_at
 
-### user
+### [[user|#user]]
 Only basic information. Detailed user profile is handeled by exteral user managment service
 * id
 * name
@@ -56,40 +56,40 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 * avatar
 * created_at
 
-### user_group
+### [[user_group|#user_group]]
 * id
-* user_group_type_id
-* domain_id
-* business_account_id - null, if the domain level group
+* [domain_id](#domain)
+* [business_account_id](#business_account) - null, if the domain level group
 * name
+* [user_group_type_id](#user_group_type)
 * description
 
-### user_group_type
+### [[user_group_type|#user_group_type]]
 * id
 * name
-* slugger_handler_featurer_id - a **featurer** that checks current group db config and manages user entering/exiting
+* [slugger_handler_featurer_id](#slugger_handler_featurer) - a **featurer** that checks current group db config and manages user entering/exiting
 * slugger_handler_params
 
-### user_group_map
+### [[user_group_map|#user_group_map]]
 * id
-* user_group_id
-* business_account_id
-* user_id
+* [user_group_id](#user_group)
+* [business_account_id](#business_account)
+* [user_id](#user)
 * added_at
 * added_by_user_id
 
 ## Twin core
 
-### twin_class 
+### [[twin_class|#twin_class]]
 reference of twin classes. Created within the domain area. For example, for the elpmee domain, these will be: `PROJECT, TOOL, WORK, MATERIAL`
 * id
-* domain_id
+* [domain_id](#domain)
 * key - a unique key within the domain. Some logic in the UI part can be attached to it, so it should not change arbitrarily
 * space - if true, then the twins of this class are the base abstractions for domain. For example Project for JIRA
 * abstract - if true, then not twin of given class can be created. Abstract classes must be exteded
-* head_twin_class_id - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
-* extends_twin_class_id - link to exteds class. All fields and links will be valid for current class. 
-* name_i18n_id
+* [head_twin_class_id](#head_twin_class) - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
+* [extends_twin_class_id](#extends_twin_class) - link to exteds class. All fields and links will be valid for current class. 
+* [name_i18n_id](#name_i18n)
 * description_i18n_id
 * logo
 * created_by_user_id
