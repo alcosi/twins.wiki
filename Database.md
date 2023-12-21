@@ -13,12 +13,12 @@
 * [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
 * [twinflow_schema_id](#twinflow_schema) - global domain twinflow schema. Will be used for out-of-business-account requests 
 * [twin_class_schema_id](#twin_class_schema) - global domain twin_class schema. Will be used for out-of-business-account requests
-* [business_account_template_twin_id](#twin)
+* [business_account_template_twin_id](#twin) - 
 * created_at
 * description
 
 
-### domain_business_account
+### [[domain_business_account|#domain_business_account]]
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
 * domain_id
@@ -31,7 +31,7 @@ one business account (legal person) can be connected to different domains (altho
 ### domain_user
 * id
 * [domain_id](#domain)
-* user_id
+* [user_id](#user)
 * created_at
 
 ### business_account
