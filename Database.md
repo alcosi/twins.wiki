@@ -76,7 +76,7 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 * [business_account_id](#business_account)
 * [user_id](#user)
 * added_at
-* added_by_user_id
+* [added_by_user_id](#user)
 
 ## Twin core
 
@@ -86,18 +86,18 @@ reference of twin classes. Created within the domain area. For example, for the 
 * [domain_id](#domain)
 * key - a unique key within the domain. Some logic in the UI part can be attached to it, so it should not change arbitrarily
 * space - if true, then the twins of this class are the base abstractions for domain. For example Project for JIRA
-* abstract - if true, then not twin of given class can be created. Abstract classes must be exteded
-* [head_twin_class_id](#head_twin_class) - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
-* [extends_twin_class_id](#extends_twin_class) - link to exteds class. All fields and links will be valid for current class. 
-* [name_i18n_id](#name_i18n)
-* description_i18n_id
+* abstract - if true, then not twin of given class can be created. Abstract classes must be extended
+* [head_twin_class_id](#twin_class) - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
+* [extends_twin_class_id](#twin_class) - link to extends class. All fields and links will be valid for current class. 
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
 * logo
-* created_by_user_id
+* [created_by_user_id](#user)
 * created_at
-* twin_class_owner_type_id - each class can be ownere either by domainUser, either by domainBusinessAccount
-* domain_alias_counter - counter is used for generatig twin alise on domain level
+* [twin_class_owner_type_id](#twin_class_owner_type) - each class can be owner either by domainUser, either by domainBusinessAccount
+* domain_alias_counter - counter is used for generating twin alise on domain level
 
-### twin_class_owner_type
+### [[twin_class_owner_type|#twin_class_owner_type]]
 * id
 
 ### twin_class_field - 
