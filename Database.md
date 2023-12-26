@@ -67,8 +67,8 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 ### [[user_group_type|#user_group_type]]
 * id
 * name
-* [slugger_handler_featurer_id](#slugger_handler_featurer) - a **featurer** that checks current group db config and manages user entering/exiting
-* slugger_handler_params
+* [slugger_featurer_id](#featurer) - a **featurer** that checks current group db config and manages user entering/exiting
+* slugger_params
 
 ### [[user_group_map|#user_group_map]]
 * id
