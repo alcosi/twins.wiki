@@ -100,32 +100,32 @@ reference of twin classes. Created within the domain area. For example, for the 
 ### [[twin_class_owner_type|#twin_class_owner_type]]
 * id
 
-### twin_class_field - 
+### [[twin_class_field|#twin_class_field]] - 
 sets of fields that twins of giver class have
 * id
-* twin_class_id
+* [twin_class_id](#twin_class)
 * key
-* name_i18n_id
-* description_i18n_id
-* field_typer_featurer_id (textfield, textarea, datarange, timerange, datatimerange, sharedfield и т.д.)
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
+* [field_typer_featurer_id](#featurer) (textfield, textarea, datarange, timerange, datatimerange, sharedfield and other...)
 * field_typer_params
-* view_permission_id - if you need permission to view
-* edit_permission_id - if you need permission to edit
+* [view_permission_id](#permission) - if you need permission to view
+* [edit_permission_id](#permission) - if you need permission to edit
 * required
 
 ### [[twin|#twin]]
 * id
-* twin_class_id
-* head_twin_id
+* [twin_class_id](#twin_class)
+* [head_twin_id](#twin)
 * external_id
-* twin_status_id
+* [twin_status_id](#twin_status)
 * name
 * description
-* created_by_user_id
-* assigner_user_id
+* [created_by_user_id](#user)
+* [assigner_user_id](#user)
 * created_at
-* owner_business_account_id - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
-* owner_user_id - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
+* [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
+* [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### twin_field - 
 field values ​​for the class
