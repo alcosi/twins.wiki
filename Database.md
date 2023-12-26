@@ -127,17 +127,17 @@ sets of fields that twins of giver class have
 * [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
-### twin_field - 
+### [[twin_field|#twin_field]] - 
 field values ​​for the class
 * id
-* twin_id
-* twin_class_field_id
+* [twin_id](#twin)
+* [twin_class_field_id](#twin_class_field)
 * value
 
-### twin_field_history
+### [[twin_field_history|#twin_field_history]]
 * id
-* twin_field_id
-* author_user_id
+* [twin_field_id](#twin_field)
+* [author_user_id](#user)
 * old_value
 * new_value
 * changed_at
