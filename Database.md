@@ -398,97 +398,92 @@ there may be different roles for different twin_classes. For example, PROJECT in
 * [created_by_user_id](#user)
 * created_at
 
-### data_list
+### [[data_list|#data_list]]
 common storage for all kinds of lists
 * id
 * name
 * description
 * updated_at
-* domain_id
+* [domain_id](#domain)
 * key
 * attribute_1_key
 * attribute_2_key
 * attribute_3_key
 * attribute_4_key
 
-### data_list_options
+### [[data_list_options|#data_list_options]]
 * id
-* data_list_id
+* [data_list_id](#data_list)
 * option
-* option_i18n_id
+* [option_i18n_id](#data_list_option_status)
 * icon
 * disabled
 * attribute_1_value
 * attribute_2_value
 * attribute_3_value
 * attribute_4_value
+* [data_list_option_status_id](#data_list_option_status)
 
 
 ## **UI**
 
-### widget
+### [[widget|#widget]]
 a directory of widgets that can be used to display data on a twin. The logic for displaying the widget on the client is bound to key.
 * id
 * key (`DescriptionList, RichTextPanel, LinksTable`)
-* widget_data_grabber_featurer_id
 * name
 * description
-* widget_accessor_featurer_id - a **featurer** which is used to check if current widget accessible for given twin_class
+* [widget_data_grabber_featurer_id](#featurer)
+* [widget_accessor_featurer_id](#featurer) - a **featurer** which is used to check if current widget accessible for given twin_class
 * widget_accessor_params
 
-### card
+### [[card|#card]]
 card directory. When viewing twin, the user is shown a card with a set of widgets connected to it. Widgets are grouped into tabs for convenience.
 * id
-* key
-* access_order - AllowDeny/DenyAllow
-* name
-* description
-
-### card_tab
-Each card_tab has a layout associated with it, which defines the layout and channel for which this card fits.
-* id
-* card_id
 * logo
-* order
-* card_tab_layout_id
+* [card_layout_id](#card_layout)
 * key
-* name_i18n_id
+* [name_i18b_id](#i18n)
 
-### card_tab_override - 
-**override** pattern. When for a certain channel it is necessary to override part of the card_tab settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
+### [[card_access|#card_access]]
 * id
-* override_card_tab_id
-* override_for_channel_id
+* [twin_class_id](#twin_class)
+* order
+* [card_id](#card)
+
+### card_override - 
+**override** pattern. When for a certain channel it is necessary to override part of the card_access settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
+* id
+* [override_card_id](#card)
+* [override_for_channel_id](#channel)
 * override_eclipse - if card_tab needs to be completely hidden for some channel
 * logo
-* order
-* card_tab_layout_id
-* name_i18n_id
+* [name_i18n_id](#i18n)
+* [card_layout_id](#card_layout)
 
-
-### card_tab_layout 
+### [[card_layout|#card_layout]
 for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
 * id
-* channel_id (`mobile, web`)
+* [channel_id](#channel) (`mobile, web`)
 * key (`OneColumn, TwoColumn, ThreeColumn, LeftSidebar, RightSidebar, TwoColumnFirstTabbed`)
 
-### card_layout_position
+### [[card_layout_position|#card_layout_position]]
 * id
-* card_layout_id
+* [card_layout_id](#card_layout)
 * key (FirstColumn, SecondColumn, ThirdColumn)
 
-### card_widget 
+### [[card_widget|#card_widget]]
 widget settings on card
 * id
-* card_tab_id
-* card_layout_position_id
-* in_postition_order
+* [card_tab_id](#card)
+* [card_layout_position_id](#card_layout_position)
+* in_position_order
 * name
 * color
-* widget_id
+* [widget_id](#widget)
 * widget_data_grabber_params
 
-### view_widget_override 
+### [[view_widget_override|#view_widget_override]]
 **override** pattern. When for a certain channel it is necessary to override part of the view_widget settings. Override is useful if there are minor differences between web and mobile, for example, in the set of columns in a table widget
 * id
 * override_view_widget_id
