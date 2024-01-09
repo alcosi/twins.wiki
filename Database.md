@@ -192,41 +192,47 @@ aliases to identify twins inside business account. A twin's key may change when 
 * alias - UNIQ
 * created_at
 
-### twin_domain_alias
+### [[twin_domain_alias|#twin_domain_alias]]
 aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * id
-* domain_id - UNIQ
-* twin_id
+* [domain_id](#domain) - UNIQ
+* [twin_id](#twin)
 * alias - UNIQ
 * created_at
 
-### twinflow - 
+### [[twinflow|#twinflow]] - 
 workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
 * id
-* twin_class_id
+* [twin_class_id](#twin_class)
 * name
 * description
 * created_at
-* created_by_user_id
-* initial_twin_status_id
+* [created_by_user_id](#user)
+* [initial_twin_status_id](#twin_status)
 
-### twinflow_transition - 
+### [[twinflow_transition|#twinflow_transition]] - 
 transitions between statuses within twinflow
 * id
-* twinflow_id
-* name_i18n_id
-* src_twin_status_id
-* dst_twin_status_id
+* [twinflow_id](#twinflow)
+* [name_i18n_id](#i18n)
+* [src_twin_status_id](#twin_status)
+* [dst_twin_status_id](#twin_status)
 * screen_id
 * permission_id - if you need permission for transition
 * created_at
-* created_by_user_id
+* [created_by_user_id](#user)
+* allow_comment
+* allow_attachments
+* allow_links
+* [inbuilt_twin_factory_id](#twin_factory)
+* [drafting_twin_factory_id](#twin_factory)
+* [twinflow_transition_alias_id](#twinflow_transition_alias)
 
-### twinflow_transition_validator
+### [[twinflow_transition_validator|#twinflow_transition_validator]]
 * id
-* twinflow_transition_id
+* [twinflow_transition_id](#twinflow_transition)
 * order
-* transition_validator_featurer_id
+* [transition_validator_featurer_id](#featurer)
 * transition_validator_params
 
 ### twinflow_transition_trigger
