@@ -364,38 +364,39 @@ schemas for grouping class types. Allows you to limit the set of twin classes th
 
 ### [[space|#space]]
 all twins for which twin_class is marked as space = true must be in this table. For example, all twins projects in JIRA. Space allows you to set permission_schema and twinflow_schema for related twins. For example, there is a twin PRJ-12 (Hutkigrosh project). It belongs to the twin_class PRJ (projects), which has space = true. In the space table there will be a link to this twin. And it will be possible to bind rights and process schemes for it. Now if for twin_class = BUG a twin_link to twin_class = PRJ is created, and the link type is OneToManySpace, then all bug twins will have to be linked to some PRJ project. For them, the permission_schema and twinflow_schema of the specific project will apply, not the global ones.
-* twin_id - every space is a twin, but not every twin is a space
+* [twin_id](#twin) - every space is a twin, but not every twin is a space
 * key* - key to generate additional in-space identifiers (to be stored in the twin_alias table). For example, if for PRJ-12 (_project HutkiGrosh_) you specify key = HUTKI here, then BUG-435 attached to this space will receive an additional identifier HUTKI-42 (like issues in JIRA projects). It is important to ensure the uniqueness of the key for business_account
-* permission_schema_id
-* twinflow_schema_id
-* twin_class_schema_id
+* [permission_schema_id](#permission_schema)
+* [twinflow_schema_id](#twinflow_schema)
+* [twin_class_schema_id](#twin_class_schema)
+* alias_counter
 * domain_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
 * business_account_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
 
-### space_role - 
+### [[space_role|#space_role]] - 
 there may be different roles for different twin_classes. For example, PROJECT in elpmee may have the `foreman`_ role, and PROJECT in ext-jira may have the `project-manager` or `QA` role
 * id
-* twin_class_id - so that for each class you can create your own roles and show a filtered list when assigned
-* business_account_id - null if the role is global for all business accounts
+* [twin_class_id](#twin_class) - so that for each class you can create your own roles and show a filtered list when assigned
+* [business_account_id](#business_account) - null if the role is global for all business accounts
 * key
-* name_i18n_id
-* description_i18n_id
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
 
-### space_role_user
+### [[space_role_user|#space_role_user]]
 * id
-* twin_id
-* space_role_id
-* user_id
+* [twin_id](#twin)
+* [space_role_id](#space_role)
+* [user_id](#user)
+* [created_by_user_id](#user)
 * created_at
-* created_by_user_id
 
-### space_role_user_group
+### [[space_role_user_group|#space_role_user_group]]
 * id
-* twin_id
-* space_role_id
-* user_group_id
+* [twin_id](#twin)
+* [space_role_id](#space_role)
+* [user_group_id](#user_group)
+* [created_by_user_id](#user)
 * created_at
-* created_by_user_id
 
 ### data_list
 common storage for all kinds of lists
