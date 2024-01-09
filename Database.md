@@ -292,26 +292,28 @@ links between classes of twins
     * ManyToOneMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
     * ManyToMany
 
-### twin_link
+### [[twin_link|#twin_link]]
 * id
-* src_twin_id
-* dst_twin_id
-* twinlink_id
+* [src_twin_id](#twin)
+* [dst_twin_id](#twin)
+* [link_id](#link)
+* [created_by_user_id](#user)
 * created_at
-* created_by_user_id
 
-### link_tree 
+### [[link_tree|#link_tree]]
 directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
 * id
-* domain_id
+* [domain_id](#domain)
 * name
-* root_twin_class_id - the root class where the tree starts
+* [root_twin_class_id](#twin_class) - the root class where the tree starts
+* [create_by_user_id](#user)
+* created_ad
 
-### link_tree_node
+### [[link_tree_node|#link_tree_node]]
 * id
-* link_tree_id
+* [link_tree_id](#link_tree)
 * depth
-* twinlink_id
+* [link_id](#link)
 
 ### twin_label
 * id
