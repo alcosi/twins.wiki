@@ -586,36 +586,36 @@ permission guide
 ### [[permission_schema|#permission_schema]] 
 schemes for grouping permissions. Allows you to share settings between spaces
 * id
-* domain_id
-* business_account_id - 0, если схема общая для домена
+* [domain_id](#domain)
+* [business_account_id](#business_account) - 0, если схема общая для домена
 * name
-* descrption
+* description
 * created_at
-* created_by_user_id
+* [created_by_user_id](#user)
 
-### permission_schema_user
+### [[permission_schema_user|#permission_schema_user]]
 linking users to rights within a schema
 * id
-* permission_schema_id
-* permission_id
-* user_id
+* [permission_schema_id](#permission_schema)
+* [permission_id](#permission)
+* [user_id](#user)
 * granted_at
-* granted_by_user_id
+* [granted_by_user_id](#user)
 
-### permission_schema_user_group
+### [[permission_schema_user_group|#permission_schema_user_group]]
 linking user groups to rights within a schema
 * id
-* permission_schema_id
-* permission_id
-* user_group_id
+* [permission_schema_id](#permission_schema)
+* [permission_id](#permission)
+* [user_group_id](#user_group)
 * granted_at
-* granted_by_user_id
+* [granted_by_user_id](#user)
 
-### permission_schema_space_roles
+### [[permission_schema_space_roles|#permission_schema_space_roles]]
 linking space-roles to rights within the scheme
 * id
-* permission_schema_id
-* permission_id
-* space_role_id `worker, developer, QA`
+* [permission_schema_id](#permission_schema)
+* [permission_id](#permission)
+* [space_role_id](#space_role) `worker, developer, QA`
 * granted_at
-* granted_by_user_id
+* [granted_by_user_id](#user)
