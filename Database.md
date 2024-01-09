@@ -218,7 +218,7 @@ transitions between statuses within twinflow
 * [src_twin_status_id](#twin_status)
 * [dst_twin_status_id](#twin_status)
 * screen_id
-* permission_id - if you need permission for transition
+* [permission_id](#permission) - if you need permission for transition
 * created_at
 * [created_by_user_id](#user)
 * allow_comment
