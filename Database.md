@@ -461,7 +461,7 @@ card directory. When viewing twin, the user is shown a card with a set of widget
 * [name_i18n_id](#i18n)
 * [card_layout_id](#card_layout)
 
-### [[card_layout|#card_layout]
+### [[card_layout|#card_layout]]
 for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
 * id
 * [channel_id](#channel) (`mobile, web`)
