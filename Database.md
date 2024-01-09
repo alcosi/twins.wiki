@@ -553,7 +553,7 @@ for storing binary translation data, such as pictures
 * example
 * description
 
-### [[featurer_injections|#featurer_injections]
+### [[featurer_injections|#featurer_injections]]
 * id
 * [injector_featurer_id](#featurer)
 * injector_params
