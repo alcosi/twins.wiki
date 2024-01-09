@@ -45,7 +45,7 @@ directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid 
 employees of this business account (mapping is required to form the assigner list)
 * id
 * [business_account_id](#business_account)
-* [user_id}(#user)
+* [user_id](#user)
 * created_at
 
 ### [[user|#user]]
