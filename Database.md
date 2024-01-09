@@ -575,7 +575,7 @@ permission guide
 * name
 * description
 
-### [permission_group|#permission_group]]
+### [[permission_group|#permission_group]]
 * id `comment, attachment, tool, watcher, twin, twin_field`
 * [domain_id](#domain) `elpmee, global, ext-jira`
 * [twin_class_id](#twin_class) `none, work, project, tool`
