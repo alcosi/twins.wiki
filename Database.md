@@ -164,9 +164,9 @@ field values ​​for the class
 
 ### [[twin_status|#twin_status]]
 * id
-* twins_class_id
-* name_i18n_id
-* description_i18n_id
+* [twins_class_id](#twins_class)
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
 
 ### twin_status_group
 * id
