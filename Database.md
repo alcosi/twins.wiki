@@ -577,11 +577,11 @@ permission guide
 
 ### [permission_group|#permission_group]]
 * id `comment, attachment, tool, watcher, twin, twin_field`
-* domain_id `elpmee, global, ext-jira`
-* twin_class_id `none, work, project, tool`
+* [domain_id](#domain) `elpmee, global, ext-jira`
+* [twin_class_id](#twin_class) `none, work, project, tool`
 * key
 * name
-* descrption
+* description
 
 ### [[permission_schema|#permission_schema]] 
 schemes for grouping permissions. Allows you to share settings between spaces
