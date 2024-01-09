@@ -271,7 +271,7 @@ links between classes of twins
 * created_at
 * mandatory
 
-### [link_validator|#link_validator]
+### [[link_validator|#link_validator]]
 * id
 * [link_id](#link)
 * order
