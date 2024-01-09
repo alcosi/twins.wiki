@@ -451,7 +451,7 @@ card directory. When viewing twin, the user is shown a card with a set of widget
 * order
 * [card_id](#card)
 
-### card_override - 
+### [[card_override|#card_override]] - 
 **override** pattern. When for a certain channel it is necessary to override part of the card_access settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
 * id
 * [override_card_id](#card)
@@ -483,37 +483,17 @@ widget settings on card
 * [widget_id](#widget)
 * widget_data_grabber_params
 
-### [[view_widget_override|#view_widget_override]]
+### [[card_widget_override|#card_widget_override]]
 **override** pattern. When for a certain channel it is necessary to override part of the view_widget settings. Override is useful if there are minor differences between web and mobile, for example, in the set of columns in a table widget
 * id
-* override_view_widget_id
-* override_for_channel_id
+* [override_card_widget_id](#card_widget)
+* [override_for_channel_id](#channel)
 * override_eclipse
-* view_layout_position_id
+* [card_layout_position_id](#card_layout_position)
 * in_position_order
 * name
 * color
 * widget_data_grabber_params
-
-### view_access 
-which twin classes are suitable for view . There may be universal views that will fit different classes. Or the default view. Accessibility is set by analogy with the order-allow-deny directives from htaccess
-* id
-* view _id
-* access_rule (Allow/Deny)
-* twin_class_id - null для всех
-
-### screen
-* id
-* key
-* domain_id
-* name
-* description
-
-### screen_fields
-* screen_id
-* twin_class_field_id
-* order
-
 
 ## Internationalization
 
