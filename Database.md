@@ -258,17 +258,18 @@ schemes for grouping processes. Allows you to share settings between spaces
 * [twin_class_id](#twin_class)
 * [twinflow_id](#twinflow)
 
-### link - 
+### [[link|#link]] - 
 links between classes of twins
 * id
-* domain_id
-* src_twin_class_id - the class from which the link is made
-* dst_twin_class_id - the class to which the link is made
-* forward_name_i18n_id - the name of the relationship, when displayed in the source twin
-* backward_name_i18n_id - the name of the relationship, when displayed in the destination twin
-* link_type_id
+* [domain_id](#domain)
+* [src_twin_class_id](#twin_class) - the class from which the link is made
+* [dst_twin_class_id](#twin_class) - the class to which the link is made
+* [forward_name_i18n_id](#i18n) - the name of the relationship, when displayed in the source twin
+* [backward_name_i18n_id](#i18n) - the name of the relationship, when displayed in the destination twin
+* [link_type_id](#link_type)
 * created_by_user_id
 * created_at
+* mandatory
 
 ### link_validator
 * id
