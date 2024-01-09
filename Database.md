@@ -547,13 +547,13 @@ for storing binary translation data, such as pictures
 * name
 * description
 
-### featurer_param_type
+### [[featurer_param_type|#featurer_param_type]]
 * id
 * regexp
 * example
 * description
 
-### featurer_injections
+### [[featurer_injections|#featurer_injections]
 * id
 * injector_featurer_id
 * injector_params
