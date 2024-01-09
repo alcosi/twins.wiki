@@ -528,12 +528,12 @@ for storing binary translation data, such as pictures
 
 ### [[featurer|#featurer]]
 * id
-* featurer_type_id
+* [featurer_type_id](#featurer_type)
 * class
 * name
 * description
 
-### featurer_type
+### [[featurer_type|#featurer_type]]
 * id
 * name
 * description
