@@ -142,27 +142,27 @@ field values ​​for the class
 * new_value
 * changed_at
 
-### twin_comment
+### [[twin_comment|#twin_comment]]
 * id
-* twin_id
-* created_by_user_id
+* [twin_id](#twin)
+* [created_by_user_id](#user)
 * text
 * created_at
 * changed_at
 
-### twin_attachment
+### [[twin_attachment|#twin_attachment]]
 * id
-* twin_id
-* twinflow_transition_transition_id - if the attachment was added during the transition
+* [twin_id](#twin)
+* [twinflow_transition_transition_id](#twinflow_transition) - if the attachment was added during the transition
 * storage_link
-* view_permission_id - if you need permission to edit
-* created_by_user_id
+* [view_permission_id](#permission) - if you need permission to edit
+* [created_by_user_id](#user)
 * created_at
 * external_id
 * title
 * description
 
-### twin_status
+### [[twin_status|#twin_status]]
 * id
 * twins_class_id
 * name_i18n_id
