@@ -271,21 +271,21 @@ links between classes of twins
 * created_at
 * mandatory
 
-### link_validator
+### [link_validator|#link_validator]
 * id
-* link_id
+* [link_id](#link)
 * order
-* link_validator_featurer_id
+* [link_validator_featurer_id](#featurer)
 * link_validator_params
 
-### link_trigger
+### [[link_trigger|#link_trigger]]
 * id
-* link_id
+* [link_id](#link)
 * order
-* link_trigger_featurer_id
+* [link_trigger_featurer_id](#featurer)
 * link_trigger_params
 
-### link_type
+### [[link_type|#link_type]]
 * id
     * OneToOne
     * ManyToOne
