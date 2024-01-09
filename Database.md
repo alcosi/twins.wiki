@@ -559,7 +559,6 @@ for storing binary translation data, such as pictures
 * injector_params
 * description
 
- 
 ## Permissions
 Notes:
 1. When creating a new twin_class, a new permission_group is automatically created and CRUDT (create/read/update/delete/transition) permissions in permission table. For example, if domain_owner creates twin_class=WORK permissions will be created: WORK_CREATE, WORK_READ, WORK_UPDATE, WORK_DELETE, WORK_TRANSITION
@@ -568,15 +567,15 @@ Notes:
     2. domain level
     3. twin_class/twin_transition level (basic CRUDT from the first example or SPRINT_RELEASE for example)
 
-### permission
+### [[permission|#permission]] -
 permission guide   
 * id
 * key `comment_add, comment_delete, tool_add, tool_read, work_delete, watcher_add, twin_field_edit`
-* permission_group_id `comment, attachment, watcher, twin, twin_field`
+* [permission_group_id](#permission_group) `comment, attachment, watcher, twin, twin_field`
 * name
 * description
 
-### permission_group
+### [permission_group|#permission_group]]
 * id `comment, attachment, tool, watcher, twin, twin_field`
 * domain_id `elpmee, global, ext-jira`
 * twin_class_id `none, work, project, tool`
