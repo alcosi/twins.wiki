@@ -167,25 +167,28 @@ field values ​​for the class
 * [twins_class_id](#twins_class)
 * [name_i18n_id](#i18n)
 * [description_i18n_id](#i18n)
+* logo
+* color
+* key
 
-### twin_status_group
+### [[twin_status_group|#twin_status_group]]
 * id
-* domain_id
+* [domain_id](#domain)
 * key
 * name
 * description
 
-### twin_status_group_map - 
+### [[twin_status_group_map|#twin_status_group_map]] - 
 A status can belong to several groups at once. this will allow more flexible filtering of twins
 * id
-* twin_status_id
-* twin_status_group_id
+* [twin_status_id](#twin_status)
+* [twin_status_group_id](#twin_status_group)
 
-### twin_business_account_alias
+### [[twin_business_account_alias|#twin_business_account_alias]]
 aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
 * id
-* business_account_id - UNIQ
-* twin_id
+* [business_account_id](#business_account) - UNIQ
+* [twin_id](#twin)
 * alias - UNIQ
 * created_at
 
