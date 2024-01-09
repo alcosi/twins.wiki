@@ -539,9 +539,9 @@ for storing binary translation data, such as pictures
 * description
 
 ### featurer_param
-* featurer_id
+* [featurer_id](#featurer)
 * key
-* featurer_param_type_id
+* [featurer_param_type_id](#featurer_param_type)
 * injectable
 * order
 * name
