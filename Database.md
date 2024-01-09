@@ -555,7 +555,7 @@ for storing binary translation data, such as pictures
 
 ### [[featurer_injections|#featurer_injections]
 * id
-* injector_featurer_id
+* [injector_featurer_id](#featurer)
 * injector_params
 * description
 
