@@ -175,6 +175,22 @@ schemas for grouping class types. Allows you to limit the set of twin classes th
 * [twin_class_schema_id](#twin_class_schema)
 * [twin_class_id](#twin_class)
 
+### [[twin_comment|#twin_comment]]
+* id
+* [twin_id](#twin)
+* [created_by_user_id](#user)
+* text
+* created_at
+* changed_at
+
+### [[twin_domain_alias|#twin_domain_alias]]
+aliases to identify twins inside domain. Alias ​​is unique within a domain.
+* id
+* [domain_id](#domain) - UNIQ
+* [twin_id](#twin)
+* alias - UNIQ
+* created_at
+
 ### [[twin_field|#twin_field]]
 field values ​​for the class
 * id
@@ -200,13 +216,19 @@ field values ​​for the class
 * [twin_field_id](#twin_field)
 * [user_id](#user)
 
-### [[twin_comment|#twin_comment]]
+### [[twin_link|#twin_link]]
+* id
+* [src_twin_id](#twin)
+* [dst_twin_id](#twin)
+* [link_id](#link)
+* [created_by_user_id](#user)
+* created_at
+
+### [[twin_marker|#twin_marker]]
 * id
 * [twin_id](#twin)
-* [created_by_user_id](#user)
-* text
+* [marker_data_list_option_id](#data_list_option)
 * created_at
-* changed_at
 
 ### [[twin_status|#twin_status]]
 * id
@@ -242,20 +264,10 @@ A status can belong to several groups at once. this will allow more flexible fil
 ### [[twin_status_transition_type|#twin_status_transition_type]] 
 * id
 
-### [[twin_domain_alias|#twin_domain_alias]]
-aliases to identify twins inside domain. Alias ​​is unique within a domain.
+### [[twin_tag|#twin_tag]] 
 * id
-* [domain_id](#domain) - UNIQ
 * [twin_id](#twin)
-* alias - UNIQ
-* created_at
-
-### [[twin_link|#twin_link]]
-* id
-* [src_twin_id](#twin)
-* [dst_twin_id](#twin)
-* [link_id](#link)
-* [created_by_user_id](#user)
+* [tag_data_list_option_id](#data_list_option)
 * created_at
 
 ### [[twin_watcher|#twin_watcher]]
