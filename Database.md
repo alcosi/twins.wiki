@@ -281,12 +281,20 @@ links between classes of twins
 * created_at
 * mandatory
 
-### [[link_validator|#link_validator]]
+### [[link_tree|#link_tree]]
+directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
 * id
+* [domain_id](#domain)
+* name
+* [root_twin_class_id](#twin_class) - the root class where the tree starts
+* [create_by_user_id](#user)
+* created_ad
+
+### [[link_tree_node|#link_tree_node]]
+* id
+* [link_tree_id](#link_tree)
+* depth
 * [link_id](#link)
-* order
-* [link_validator_featurer_id](#featurer)
-* link_validator_params
 
 ### [[link_trigger|#link_trigger]]
 * id
@@ -302,20 +310,12 @@ links between classes of twins
     * ManyToOneMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
     * ManyToMany
 
-### [[link_tree|#link_tree]]
-directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
+### [[link_validator|#link_validator]]
 * id
-* [domain_id](#domain)
-* name
-* [root_twin_class_id](#twin_class) - the root class where the tree starts
-* [create_by_user_id](#user)
-* created_ad
-
-### [[link_tree_node|#link_tree_node]]
-* id
-* [link_tree_id](#link_tree)
-* depth
 * [link_id](#link)
+* order
+* [link_validator_featurer_id](#featurer)
+* link_validator_params
 
 ### [[space|#space]]
 all twins for which twin_class is marked as space = true must be in this table. For example, all twins projects in JIRA. Space allows you to set permission_schema and twinflow_schema for related twins. For example, there is a twin PRJ-12 (Hutkigrosh project). It belongs to the twin_class PRJ (projects), which has space = true. In the space table there will be a link to this twin. And it will be possible to bind rights and process schemes for it. Now if for twin_class = BUG a twin_link to twin_class = PRJ is created, and the link type is OneToManySpace, then all bug twins will have to be linked to some PRJ project. For them, the permission_schema and twinflow_schema of the specific project will apply, not the global ones.
