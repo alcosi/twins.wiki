@@ -520,6 +520,16 @@ for storing binary translation data, such as pictures
 * locale
 * translation
 
+### [[i18n_translation_style|#i18n_translation_style]]
+* id
+* [i18n_id](#i18n)
+* locale
+* start_index
+* end_index
+* color
+* size
+* link
+
 ### [[i18n_type|#i18n_type]]
 * id
 * name
@@ -629,7 +639,7 @@ linking space-roles to rights within the scheme
 ### [[data_list_option_status|#data_list_option_status]]
 * id
 
-### [[data_list_option_status|#data_list_option_status]]
+### [[error|#error]]
 * id
 * code_local
 * cole_external
