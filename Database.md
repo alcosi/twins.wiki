@@ -150,6 +150,10 @@ field values ​​for the class
 * created_at
 * changed_at
 
+### [[twin_class_extends_map|#twin_class_extends_map]]
+* [twin_class_id](#twin_class)
+* [extends_twin_class_id](#twin_class)
+
 ### [[twin_attachment|#twin_attachment]]
 * id
 * [twin_id](#twin)
