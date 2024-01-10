@@ -204,7 +204,23 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * alias - UNIQ
 * created_at
 
-### [[twinflow|#twinflow]] - 
+### [[twin_factory|#twin_factory]]
+* id
+* key
+* [domain_id](#domain)
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
+
+### [[twin_factory_condition|#twin_factory_condition]]
+* id
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* [conditioner_featurer_id](#featurer)
+* conditioner_params
+* invert
+* active
+* description
+
+### [[twinflow|#twinflow]]
 workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
 * id
 * [twin_class_id](#twin_class)
