@@ -618,9 +618,10 @@ for storing binary translation data, such as pictures
 * name
 * description
 
-### [[featurer_type|#featurer_type]]
+### [[featurer_injections|#featurer_injections]]
 * id
-* name
+* [injector_featurer_id](#featurer)
+* injector_params
 * description
 
 ### featurer_param
@@ -638,10 +639,9 @@ for storing binary translation data, such as pictures
 * example
 * description
 
-### [[featurer_injections|#featurer_injections]]
+### [[featurer_type|#featurer_type]]
 * id
-* [injector_featurer_id](#featurer)
-* injector_params
+* name
 * description
 
 ## Permissions
