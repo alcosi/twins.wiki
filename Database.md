@@ -80,6 +80,20 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 
 ## Twin core
 
+### [[twin|#twin]]
+* id
+* [twin_class_id](#twin_class)
+* [head_twin_id](#twin)
+* external_id
+* [twin_status_id](#twin_status)
+* name
+* description
+* [created_by_user_id](#user)
+* [assigner_user_id](#user)
+* created_at
+* [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
+* [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
+
 ### [[twin_class|#twin_class]]
 reference of twin classes. Created within the domain area. For example, for the elpmee domain, these will be: `PROJECT, TOOL, WORK, MATERIAL`
 * id
@@ -112,20 +126,6 @@ sets of fields that twins of giver class have
 * [view_permission_id](#permission) - if you need permission to view
 * [edit_permission_id](#permission) - if you need permission to edit
 * required
-
-### [[twin|#twin]]
-* id
-* [twin_class_id](#twin_class)
-* [head_twin_id](#twin)
-* external_id
-* [twin_status_id](#twin_status)
-* name
-* description
-* [created_by_user_id](#user)
-* [assigner_user_id](#user)
-* created_at
-* [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
-* [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### [[twin_field|#twin_field]]
 field values ​​for the class
