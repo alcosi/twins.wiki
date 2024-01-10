@@ -192,11 +192,23 @@ field values ​​for the class
 * name
 * description
 
-### [[twin_status_group_map|#twin_status_group_map]] - 
+### [[twin_status_group_map|#twin_status_group_map]]
 A status can belong to several groups at once. this will allow more flexible filtering of twins
 * id
 * [twin_status_id](#twin_status)
 * [twin_status_group_id](#twin_status_group)
+
+### [[twin_status_transition_trigger|#twin_status_transition_trigger]] 
+* id
+* [twin_status_id](#twin_status)
+* [twin_status_transition_type_id](#twin_status_transition_type)
+* order
+* [transition_trigger_featurer_id](featurer)
+* transition_trigger_params
+* active
+
+### [[twin_status_transition_type|#twin_status_transition_type]] 
+* id
 
 ### [[twin_business_account_alias|#twin_business_account_alias]]
 aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
@@ -294,6 +306,11 @@ transitions between statuses within twinflow
 * [inbuilt_twin_factory_id](#twin_factory)
 * [drafting_twin_factory_id](#twin_factory)
 * [twinflow_transition_alias_id](#twinflow_transition_alias)
+
+
+### [[twinflow_transition_alias|#twinflow_transition_alias]]
+* id
+* [domain_id](#domain)
 
 ### [[twinflow_transition_validator|#twinflow_transition_validator]]
 * id
