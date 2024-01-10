@@ -94,6 +94,32 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 * [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
+### [[twin_attachment|#twin_attachment]]
+* id
+* [twin_id](#twin)
+* [twinflow_transition_transition_id](#twinflow_transition) - if the attachment was added during the transition
+* storage_link
+* [view_permission_id](#permission) - if you need permission to edit
+* [created_by_user_id](#user)
+* created_at
+* external_id
+* title
+* description
+
+### [[twin_business_account_alias|#twin_business_account_alias]]
+aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
+* id
+* [business_account_id](#business_account) - UNIQ
+* [twin_id](#twin)
+* alias - UNIQ
+* created_at
+
+### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
+* id
+* [twin_class_id](#twin_class)
+* [business_account_id](#business_account) - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
+* alias_counter
+
 ### [[twin_class|#twin_class]]
 reference of twin classes. Created within the domain area. For example, for the elpmee domain, these will be: `PROJECT, TOOL, WORK, MATERIAL`
 * id
@@ -111,8 +137,13 @@ reference of twin classes. Created within the domain area. For example, for the 
 * [twin_class_owner_type_id](#twin_class_owner_type) - each class can be owner either by domainUser, either by domainBusinessAccount
 * domain_alias_counter - counter is used for generating twin alise on domain level
 
-### [[twin_class_owner_type|#twin_class_owner_type]]
-* id
+### [[twin_class_child_map|#twin_class_child_map]]
+* [twin_class_id](#twin_class)
+* [child_twin_class_id](#twin_class)
+
+### [[twin_class_extends_map|#twin_class_extends_map]]
+* [twin_class_id](#twin_class)
+* [extends_twin_class_id](#twin_class)
 
 ### [[twin_class_field|#twin_class_field]]
 sets of fields that twins of giver class have
@@ -126,6 +157,23 @@ sets of fields that twins of giver class have
 * [view_permission_id](#permission) - if you need permission to view
 * [edit_permission_id](#permission) - if you need permission to edit
 * required
+
+### [[twin_class_owner_type|#twin_class_owner_type]]
+* id
+
+### [[twin_class_schema|#twin_class_schema]] 
+schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
+* id
+* [domain_id](#domain)
+* name
+* description
+* [created_by_user_id](#user)
+* created_at
+
+### [[twin_class_schema_map|#twin_class_schema_map]]
+* id
+* [twin_class_schema_id](#twin_class_schema)
+* [twin_class_id](#twin_class)
 
 ### [[twin_field|#twin_field]]
 field values ​​for the class
@@ -159,22 +207,6 @@ field values ​​for the class
 * text
 * created_at
 * changed_at
-
-### [[twin_class_extends_map|#twin_class_extends_map]]
-* [twin_class_id](#twin_class)
-* [extends_twin_class_id](#twin_class)
-
-### [[twin_attachment|#twin_attachment]]
-* id
-* [twin_id](#twin)
-* [twinflow_transition_transition_id](#twinflow_transition) - if the attachment was added during the transition
-* storage_link
-* [view_permission_id](#permission) - if you need permission to edit
-* [created_by_user_id](#user)
-* created_at
-* external_id
-* title
-* description
 
 ### [[twin_status|#twin_status]]
 * id
@@ -210,14 +242,6 @@ A status can belong to several groups at once. this will allow more flexible fil
 ### [[twin_status_transition_type|#twin_status_transition_type]] 
 * id
 
-### [[twin_business_account_alias|#twin_business_account_alias]]
-aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
-* id
-* [business_account_id](#business_account) - UNIQ
-* [twin_id](#twin)
-* alias - UNIQ
-* created_at
-
 ### [[twin_domain_alias|#twin_domain_alias]]
 aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * id
@@ -247,26 +271,6 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * logged_at
 * [author_user_id](#user)
 * minutes_spent
-
-### [[twin_class_schema|#twin_class_schema]] 
-schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
-* id
-* [domain_id](#domain)
-* name
-* description
-* [created_by_user_id](#user)
-* created_at
-
-### [[twin_class_schema_map|#twin_class_schema_map]]
-* id
-* [twin_class_schema_id](#twin_class_schema)
-* [twin_class_id](#twin_class)
-
-### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
-* id
-* [twin_class_id](#twin_class)
-* [business_account_id](#business_account) - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
-* alias_counter
 
 ### [[link|#link]]
 links between classes of twins
