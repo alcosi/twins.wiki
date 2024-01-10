@@ -226,20 +226,6 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * alias - UNIQ
 * created_at
 
-### [[twin_label|#twin_label]]
-* id
-* [business_account_id](#business_account)
-* key
-* created_at
-* [created_by_user_id](#user)
-
-### [[twin_label_map|#twin_label_map]]
-* id
-* [twin_id](#twin)
-* [twin_label_id](#twin_label)
-* [created_by_user_id](#user)
-* created_at
-
 ### [[twin_link|#twin_link]]
 * id
 * [src_twin_id](#twin)
