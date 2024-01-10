@@ -526,16 +526,6 @@ card directory. When viewing twin, the user is shown a card with a set of widget
 * order
 * [card_id](#card)
 
-### [[card_override|#card_override]]
-**override** pattern. When for a certain channel it is necessary to override part of the card_access settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
-* id
-* [override_card_id](#card)
-* [override_for_channel_id](#channel)
-* override_eclipse - if card_tab needs to be completely hidden for some channel
-* logo
-* [name_i18n_id](#i18n)
-* [card_layout_id](#card_layout)
-
 ### [[card_layout|#card_layout]]
 for different channels (web, mobile) there will be different widget layout layouts. For example, on large web screens, widgets can be displayed in 3 columns, and on mobile phones - in one
 * id
@@ -546,6 +536,16 @@ for different channels (web, mobile) there will be different widget layout layou
 * id
 * [card_layout_id](#card_layout)
 * key (FirstColumn, SecondColumn, ThirdColumn)
+
+### [[card_override|#card_override]]
+**override** pattern. When for a certain channel it is necessary to override part of the card_access settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
+* id
+* [override_card_id](#card)
+* [override_for_channel_id](#channel)
+* override_eclipse - if card_tab needs to be completely hidden for some channel
+* logo
+* [name_i18n_id](#i18n)
+* [card_layout_id](#card_layout)
 
 ### [[card_widget|#card_widget]]
 widget settings on card
