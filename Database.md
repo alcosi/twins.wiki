@@ -463,6 +463,22 @@ workflows through which the movement of twins is possible. There can be differen
 * [created_by_user_id](#user)
 * [initial_twin_status_id](#twin_status)
 
+### [[twinflow_schema|#twinflow_schema]]
+schemes for grouping processes. Allows you to share settings between spaces
+* id
+* [domain_id](#domain)
+* [business_account_id](#business_account) - null if the schema is domain-wide
+* name
+* descrption
+* [created_by_user_id](#user)
+* created_at
+
+### [[twinflow_schema_map|#twinflow_schema_map]]
+* id
+* [twinflow_schema_id](#twinflow_schema)
+* [twin_class_id](#twin_class)
+* [twinflow_id](#twinflow)
+
 ### [[twinflow_transition|#twinflow_transition]]
 transitions between statuses within twinflow
 * id
@@ -486,13 +502,6 @@ transitions between statuses within twinflow
 * id
 * [domain_id](#domain)
 
-### [[twinflow_transition_validator|#twinflow_transition_validator]]
-* id
-* [twinflow_transition_id](#twinflow_transition)
-* order
-* [transition_validator_featurer_id](#featurer)
-* transition_validator_params
-
 ### [[twinflow_transition_trigger|#twinflow_transition_trigger]]
 * id
 * [twinflow_transition_id](#twinflow_transition)
@@ -500,21 +509,12 @@ transitions between statuses within twinflow
 * [transition_trigger_featurer_id](#featurer)
 * transition_trigger_params
 
-### [[twinflow_schema|#twinflow_schema]]
-schemes for grouping processes. Allows you to share settings between spaces
+### [[twinflow_transition_validator|#twinflow_transition_validator]]
 * id
-* [domain_id](#domain)
-* [business_account_id](#business_account) - null if the schema is domain-wide
-* name
-* descrption
-* [created_by_user_id](#user)
-* created_at
-
-### [[twinflow_schema_map|#twinflow_schema_map]]
-* id
-* [twinflow_schema_id](#twinflow_schema)
-* [twin_class_id](#twin_class)
-* [twinflow_id](#twinflow)
+* [twinflow_transition_id](#twinflow_transition)
+* order
+* [transition_validator_featurer_id](#featurer)
+* transition_validator_params
 
 ## **UI**
 
