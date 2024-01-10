@@ -303,7 +303,8 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * [watcher_user_id](#user)
 * added_at
 
-### [[twin_work|#twin_work]] - встроенный time-треккинг
+### [[twin_work|#twin_work]]
+встроенный time-треккинг
 * id
 * [twin_id](#twin)
 * logged_at
