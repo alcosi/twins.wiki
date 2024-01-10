@@ -100,7 +100,7 @@ reference of twin classes. Created within the domain area. For example, for the 
 ### [[twin_class_owner_type|#twin_class_owner_type]]
 * id
 
-### [[twin_class_field|#twin_class_field]] - 
+### [[twin_class_field|#twin_class_field]]
 sets of fields that twins of giver class have
 * id
 * [twin_class_id](#twin_class)
@@ -127,7 +127,7 @@ sets of fields that twins of giver class have
 * [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
-### [[twin_field|#twin_field]] - 
+### [[twin_field|#twin_field]]
 field values ​​for the class
 * id
 * [twin_id](#twin)
@@ -289,7 +289,7 @@ workflows through which the movement of twins is possible. There can be differen
 * [created_by_user_id](#user)
 * [initial_twin_status_id](#twin_status)
 
-### [[twinflow_transition|#twinflow_transition]] - 
+### [[twinflow_transition|#twinflow_transition]]
 transitions between statuses within twinflow
 * id
 * [twinflow_id](#twinflow)
@@ -342,7 +342,7 @@ schemes for grouping processes. Allows you to share settings between spaces
 * [twin_class_id](#twin_class)
 * [twinflow_id](#twinflow)
 
-### [[link|#link]] - 
+### [[link|#link]]
 links between classes of twins
 * id
 * [domain_id](#domain)
@@ -457,7 +457,7 @@ all twins for which twin_class is marked as space = true must be in this table. 
 * domain_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
 * business_account_alias_counter - counter of the number of space twins included. Used to form alias inside space. Only incremented to avoid collisions
 
-### [[space_role|#space_role]] - 
+### [[space_role|#space_role]]
 there may be different roles for different twin_classes. For example, PROJECT in elpmee may have the `foreman`_ role, and PROJECT in ext-jira may have the `project-manager` or `QA` role
 * id
 * [twin_class_id](#twin_class) - so that for each class you can create your own roles and show a filtered list when assigned
@@ -535,7 +535,7 @@ card directory. When viewing twin, the user is shown a card with a set of widget
 * order
 * [card_id](#card)
 
-### [[card_override|#card_override]] - 
+### [[card_override|#card_override]]
 **override** pattern. When for a certain channel it is necessary to override part of the card_access settings. Override is useful when there are minor differences between web and mobile, for example only in card_layout.
 * id
 * [override_card_id](#card)
@@ -719,9 +719,6 @@ linking space-roles to rights within the scheme
 ### [[channel|#channel]]
 * id
 * description
-
-### [[data_list_option_status|#data_list_option_status]]
-* id
 
 ### [[error|#error]]
 * id
