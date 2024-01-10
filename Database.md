@@ -666,7 +666,7 @@ Notes:
     2. domain level
     3. twin_class/twin_transition level (basic CRUDT from the first example or SPRINT_RELEASE for example)
 
-### [[permission|#permission]] -
+### [[permission|#permission]]
 permission guide   
 * id
 * key `comment_add, comment_delete, tool_add, tool_read, work_delete, watcher_add, twin_field_edit`
