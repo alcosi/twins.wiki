@@ -395,7 +395,7 @@ common storage for all kinds of lists
 ### [[data_list_option_status|#data_list_option_status]]
 * id
 
-##Twin transitions
+## Twin transitions
 
 ### [[twin_factory|#twin_factory]]
 * id
