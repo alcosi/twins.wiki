@@ -226,6 +226,54 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * alias - UNIQ
 * created_at
 
+### [[twin_label|#twin_label]]
+* id
+* [business_account_id](#business_account)
+* key
+* created_at
+* [created_by_user_id](#user)
+
+### [[twin_label_map|#twin_label_map]]
+* id
+* [twin_id](#twin)
+* [twin_label_id](#twin_label)
+* [created_by_user_id](#user)
+* created_at
+
+### [[twin_watcher|#twin_watcher]]
+* id
+* [twin_id](#twin)
+* [watcher_user_id](#user)
+* added_at
+
+### [[twin_work|#twin_work]]
+встроенный time-треккинг
+* id
+* [twin_id](#twin)
+* logged_at
+* [author_user_id](#user)
+* minutes_spent
+
+### [[twin_class_schema|#twin_class_schema]] 
+schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
+* id
+* [domain_id](#domain)
+* name
+* description
+* [created_by_user_id](#user)
+* created_at
+
+### [[twin_class_schema_map|#twin_class_schema_map]]
+* id
+* [twin_class_schema_id](#twin_class_schema)
+* [twin_class_id](#twin_class)
+
+### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
+* id
+* [twin_class_id](#twin_class)
+* [business_account_id](#business_account) - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
+* alias_counter
+
 ### [[link|#link]]
 links between classes of twins
 * id
@@ -282,54 +330,6 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * [link_tree_id](#link_tree)
 * depth
 * [link_id](#link)
-
-### [[twin_label|#twin_label]]
-* id
-* [business_account_id](#business_account)
-* key
-* created_at
-* [created_by_user_id](#user)
-
-### [[twin_label_map|#twin_label_map]]
-* id
-* [twin_id](#twin)
-* [twin_label_id](#twin_label)
-* [created_by_user_id](#user)
-* created_at
-
-### [[twin_watcher|#twin_watcher]]
-* id
-* [twin_id](#twin)
-* [watcher_user_id](#user)
-* added_at
-
-### [[twin_work|#twin_work]]
-встроенный time-треккинг
-* id
-* [twin_id](#twin)
-* logged_at
-* [author_user_id](#user)
-* minutes_spent
-
-### [[twin_class_schema|#twin_class_schema]] 
-schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
-* id
-* [domain_id](#domain)
-* name
-* description
-* [created_by_user_id](#user)
-* created_at
-
-### [[twin_class_schema_map|#twin_class_schema_map]]
-* id
-* [twin_class_schema_id](#twin_class_schema)
-* [twin_class_id](#twin_class)
-
-### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
-* id
-* [twin_class_id](#twin_class)
-* [business_account_id](#business_account) - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
-* alias_counter
 
 ### [[space|#space]]
 all twins for which twin_class is marked as space = true must be in this table. For example, all twins projects in JIRA. Space allows you to set permission_schema and twinflow_schema for related twins. For example, there is a twin PRJ-12 (Hutkigrosh project). It belongs to the twin_class PRJ (projects), which has space = true. In the space table there will be a link to this twin. And it will be possible to bind rights and process schemes for it. Now if for twin_class = BUG a twin_link to twin_class = PRJ is created, and the link type is OneToManySpace, then all bug twins will have to be linked to some PRJ project. For them, the permission_schema and twinflow_schema of the specific project will apply, not the global ones.
