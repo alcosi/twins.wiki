@@ -226,122 +226,6 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * alias - UNIQ
 * created_at
 
-### [[twin_factory|#twin_factory]]
-* id
-* key
-* [domain_id](#domain)
-* [name_i18n_id](#i18n)
-* [description_i18n_id](#i18n)
-
-### [[twin_factory_condition|#twin_factory_condition]]
-* id
-* [twin_factory_condition_set_id](#twin_factory_condition_set)
-* [conditioner_featurer_id](#featurer)
-* conditioner_params
-* invert
-* active
-* description
-
-### [[twin_factory_condition_set|#twin_factory_condition_set]]
-* id
-* name
-* description
-
-### [[twin_factory_multiplier|#twin_factory_multiplier]]
-* id
-* [twin_factory_id](#twin_factory)
-* [input_twin_class_id](#twin_class)
-* [multiplier_featurer_id](#featurer)
-* multiplier_params
-* comment
-
-### [[twin_factory_pipeline|#twin_factory_pipeline]]
-* id
-* [twin_factory_id](#twin_factory)
-* [input_twin_class_id](#twin_class)
-* [twin_factory_condition_set_id](#twin_factory_condition_set)
-* twin_factory_condition_invert
-* active
-* [output_twin_status_id](#twin_status)
-* [template_twin_id](#twin)
-* [next_twin_factory_id](#twin_factory)
-* description
-
-### [[twin_factory_pipeline_step|#twin_factory_pipeline_step]]
-* id
-* [twin_factory_pipeline_id](#twin_factory_pipeline)
-* order
-* [twin_factory_condition_set_id](#twin_factory_condition_set)
-* twin_factory_condition_invert
-* active
-* [filler_featurer_id](#featurer)
-* filler_params
-* comment
-* optional
-
-### [[twinflow|#twinflow]]
-workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
-* id
-* [twin_class_id](#twin_class)
-* name
-* description
-* created_at
-* [created_by_user_id](#user)
-* [initial_twin_status_id](#twin_status)
-
-### [[twinflow_transition|#twinflow_transition]]
-transitions between statuses within twinflow
-* id
-* [twinflow_id](#twinflow)
-* [name_i18n_id](#i18n)
-* [src_twin_status_id](#twin_status)
-* [dst_twin_status_id](#twin_status)
-* screen_id
-* [permission_id](#permission) - if you need permission for transition
-* created_at
-* [created_by_user_id](#user)
-* allow_comment
-* allow_attachments
-* allow_links
-* [inbuilt_twin_factory_id](#twin_factory)
-* [drafting_twin_factory_id](#twin_factory)
-* [twinflow_transition_alias_id](#twinflow_transition_alias)
-
-
-### [[twinflow_transition_alias|#twinflow_transition_alias]]
-* id
-* [domain_id](#domain)
-
-### [[twinflow_transition_validator|#twinflow_transition_validator]]
-* id
-* [twinflow_transition_id](#twinflow_transition)
-* order
-* [transition_validator_featurer_id](#featurer)
-* transition_validator_params
-
-### [[twinflow_transition_trigger|#twinflow_transition_trigger]]
-* id
-* [twinflow_transition_id](#twinflow_transition)
-* order
-* [transition_trigger_featurer_id](#featurer)
-* transition_trigger_params
-
-### [[twinflow_schema|#twinflow_schema]]
-schemes for grouping processes. Allows you to share settings between spaces
-* id
-* [domain_id](#domain)
-* [business_account_id](#business_account) - null if the schema is domain-wide
-* name
-* descrption
-* [created_by_user_id](#user)
-* created_at
-
-### [[twinflow_schema_map|#twinflow_schema_map]]
-* id
-* [twinflow_schema_id](#twinflow_schema)
-* [twin_class_id](#twin_class)
-* [twinflow_id](#twinflow)
-
 ### [[link|#link]]
 links between classes of twins
 * id
@@ -510,6 +394,124 @@ common storage for all kinds of lists
 
 ### [[data_list_option_status|#data_list_option_status]]
 * id
+
+##Twin transitions
+
+### [[twin_factory|#twin_factory]]
+* id
+* key
+* [domain_id](#domain)
+* [name_i18n_id](#i18n)
+* [description_i18n_id](#i18n)
+
+### [[twin_factory_condition|#twin_factory_condition]]
+* id
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* [conditioner_featurer_id](#featurer)
+* conditioner_params
+* invert
+* active
+* description
+
+### [[twin_factory_condition_set|#twin_factory_condition_set]]
+* id
+* name
+* description
+
+### [[twin_factory_multiplier|#twin_factory_multiplier]]
+* id
+* [twin_factory_id](#twin_factory)
+* [input_twin_class_id](#twin_class)
+* [multiplier_featurer_id](#featurer)
+* multiplier_params
+* comment
+
+### [[twin_factory_pipeline|#twin_factory_pipeline]]
+* id
+* [twin_factory_id](#twin_factory)
+* [input_twin_class_id](#twin_class)
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* twin_factory_condition_invert
+* active
+* [output_twin_status_id](#twin_status)
+* [template_twin_id](#twin)
+* [next_twin_factory_id](#twin_factory)
+* description
+
+### [[twin_factory_pipeline_step|#twin_factory_pipeline_step]]
+* id
+* [twin_factory_pipeline_id](#twin_factory_pipeline)
+* order
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* twin_factory_condition_invert
+* active
+* [filler_featurer_id](#featurer)
+* filler_params
+* comment
+* optional
+
+### [[twinflow|#twinflow]]
+workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
+* id
+* [twin_class_id](#twin_class)
+* name
+* description
+* created_at
+* [created_by_user_id](#user)
+* [initial_twin_status_id](#twin_status)
+
+### [[twinflow_transition|#twinflow_transition]]
+transitions between statuses within twinflow
+* id
+* [twinflow_id](#twinflow)
+* [name_i18n_id](#i18n)
+* [src_twin_status_id](#twin_status)
+* [dst_twin_status_id](#twin_status)
+* screen_id
+* [permission_id](#permission) - if you need permission for transition
+* created_at
+* [created_by_user_id](#user)
+* allow_comment
+* allow_attachments
+* allow_links
+* [inbuilt_twin_factory_id](#twin_factory)
+* [drafting_twin_factory_id](#twin_factory)
+* [twinflow_transition_alias_id](#twinflow_transition_alias)
+
+
+### [[twinflow_transition_alias|#twinflow_transition_alias]]
+* id
+* [domain_id](#domain)
+
+### [[twinflow_transition_validator|#twinflow_transition_validator]]
+* id
+* [twinflow_transition_id](#twinflow_transition)
+* order
+* [transition_validator_featurer_id](#featurer)
+* transition_validator_params
+
+### [[twinflow_transition_trigger|#twinflow_transition_trigger]]
+* id
+* [twinflow_transition_id](#twinflow_transition)
+* order
+* [transition_trigger_featurer_id](#featurer)
+* transition_trigger_params
+
+### [[twinflow_schema|#twinflow_schema]]
+schemes for grouping processes. Allows you to share settings between spaces
+* id
+* [domain_id](#domain)
+* [business_account_id](#business_account) - null if the schema is domain-wide
+* name
+* descrption
+* [created_by_user_id](#user)
+* created_at
+
+### [[twinflow_schema_map|#twinflow_schema_map]]
+* id
+* [twinflow_schema_id](#twinflow_schema)
+* [twin_class_id](#twin_class)
+* [twinflow_id](#twinflow)
 
 ## **UI**
 
