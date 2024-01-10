@@ -240,6 +240,14 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * [created_by_user_id](#user)
 * created_at
 
+### [[twin_link|#twin_link]]
+* id
+* [src_twin_id](#twin)
+* [dst_twin_id](#twin)
+* [link_id](#link)
+* [created_by_user_id](#user)
+* created_at
+
 ### [[twin_watcher|#twin_watcher]]
 * id
 * [twin_id](#twin)
@@ -307,14 +315,6 @@ links between classes of twins
     * ManyToOne
     * ManyToOneMandatory - when creating a twin of the backward_twin_class class, be sure to specify the link to the twin of the forward_twin_class_id class
     * ManyToMany
-
-### [[twin_link|#twin_link]]
-* id
-* [src_twin_id](#twin)
-* [dst_twin_id](#twin)
-* [link_id](#link)
-* [created_by_user_id](#user)
-* created_at
 
 ### [[link_tree|#link_tree]]
 directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
