@@ -220,6 +220,43 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * active
 * description
 
+### [[twin_factory_condition_set|#twin_factory_condition_set]]
+* id
+* name
+* description
+
+### [[twin_factory_multiplier|#twin_factory_multiplier]]
+* id
+* [twin_factory_id](#twin_factory)
+* [input_twin_class_id](#twin_class)
+* [multiplier_featurer_id](#featurer)
+* multiplier_params
+* comment
+
+### [[twin_factory_pipeline|#twin_factory_pipeline]]
+* id
+* [twin_factory_id](#twin_factory)
+* [input_twin_class_id](#twin_class)
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* twin_factory_condition_invert
+* active
+* [output_twin_status_id](#twin_status)
+* [template_twin_id](#twin)
+* [next_twin_factory_id](#twin_factory)
+* description
+
+### [[twin_factory_pipeline_step|#twin_factory_pipeline_step]]
+* id
+* [twin_factory_pipeline_id](#twin_factory_pipeline)
+* order
+* [twin_factory_condition_set_id](#twin_factory_condition_set)
+* twin_factory_condition_invert
+* active
+* [filler_featurer_id](#featurer)
+* filler_params
+* comment
+* optional
+
 ### [[twinflow|#twinflow]]
 workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
 * id
