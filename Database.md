@@ -619,3 +619,22 @@ linking space-roles to rights within the scheme
 * [space_role_id](#space_role) `worker, developer, QA`
 * granted_at
 * [granted_by_user_id](#user)
+
+## Others
+
+### [[channel|#channel]]
+* id
+* description
+
+### [[data_list_option_status|#data_list_option_status]]
+* id
+
+### [[data_list_option_status|#data_list_option_status]]
+* id
+* code_local
+* cole_external
+* name
+* description
+* [client_msg_i18n_id](#i18n)
+
+
