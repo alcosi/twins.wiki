@@ -134,6 +134,11 @@ field values ​​for the class
 * [twin_class_field_id](#twin_class_field)
 * value
 
+### [[twin_field_data_list|#twin_field_data_list]]
+* id
+* [twin_field_id](#twin_field)
+* [data_list_option_id](#data_list_option)
+
 ### [[twin_field_history|#twin_field_history]]
 * id
 * [twin_field_id](#twin_field)
@@ -141,6 +146,11 @@ field values ​​for the class
 * old_value
 * new_value
 * changed_at
+
+### [[twin_field_user|#twin_field_user]]
+* id
+* [twin_field_id](#twin_field)
+* [user_id](#user)
 
 ### [[twin_comment|#twin_comment]]
 * id
