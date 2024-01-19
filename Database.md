@@ -29,6 +29,7 @@ one business account (legal person) can be connected to different domains (altho
 * created_at
 
 ### [[domain_user|#domain_user]]
+allows you to get all users belonging to a specific domain
 * id
 * [domain_id](#domain)
 * [user_id](#user)
