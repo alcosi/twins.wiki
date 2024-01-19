@@ -1,7 +1,7 @@
 ## Domains and business accounts
 
 ### [[domain|#domain]]
-
+some kind of class area for different domain names, where we will integrate our application
 * id
 * key `elpmee, ext_jira, alcosi`
 * [business_account_initiator_featurer_id](#featurer) - a **featurer** that runs when a new business account is created or when an existing account is connected to a domain
