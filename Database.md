@@ -73,6 +73,7 @@ allows you to configure personal groups for the selected account type `businessA
 * slugger_params
 
 ### [[user_group_map|#user_group_map]]
+
 * id
 * [user_group_id](#user_group)
 * [business_account_id](#business_account)
