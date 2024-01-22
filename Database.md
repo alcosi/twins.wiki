@@ -58,7 +58,7 @@ Only basic information. Detailed user profile is handeled by exteral user managm
 * created_at
 
 ### [[user_group|#user_group]]
-allows you to configure personal groups for the selected account type 'businessAccountScopeBusinessAccountManage', 'domainScopeDomainManage' and 'domainScopeBusinessAccountManage' on the domain and add a user to them
+allows you to configure personal groups for the selected account type `businessAccountScopeBusinessAccountManage`, `domainScopeDomainManage` and `domainScopeBusinessAccountManage` on the domain and add a user to them
 * id
 * [domain_id](#domain)
 * [business_account_id](#business_account) - null, if the domain level group
