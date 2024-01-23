@@ -139,6 +139,8 @@ reference of twin classes. Created within the domain area. For example, for the 
 * created_at
 * [twin_class_owner_type_id](#twin_class_owner_type) - each class can be owner either by domainUser, either by domainBusinessAccount
 * domain_alias_counter - counter is used for generating twin alise on domain level
+* [marker_data_list_id](#marker_data_list) - 
+* [tag_data_list_id](#tag_data_list) - 
 
 ### [[twin_class_child_map|#twin_class_child_map]]
 * [twin_class_id](#twin_class)
