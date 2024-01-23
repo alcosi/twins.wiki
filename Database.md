@@ -67,13 +67,14 @@ allows you to configure personal groups for the selected account type `businessA
 * description
 
 ### [[user_group_type|#user_group_type]]
+list of group types for users
 * id
 * name
 * [slugger_featurer_id](#featurer) - a **featurer** that checks current group db config and manages user entering/exiting
 * slugger_params
 
 ### [[user_group_map|#user_group_map]]
-
+user's attitude to business account and group type
 * id
 * [user_group_id](#user_group)
 * [business_account_id](#business_account)
@@ -84,6 +85,7 @@ allows you to configure personal groups for the selected account type `businessA
 ## Twin core
 
 ### [[twin|#twin]]
+all objects that can be created in different entities of the `twin_class` table
 * id
 * [twin_class_id](#twin_class)
 * [head_twin_id](#twin)
