@@ -50,7 +50,7 @@ employees of this business account (mapping is required to form the assigner lis
 * created_at
 
 ### [[user|#user]]
-Only basic information. Detailed user profile is handeled by exteral user managment service
+Only basic information. Detailed user profile is handeled by exteral user managment service. There are a lot of FK on this table, so it's better not to delete rows from it, but just mask name, email and avatar with some stub values
 * id
 * name
 * email
