@@ -50,7 +50,7 @@ employees of this business account (mapping is required to form the assigner lis
 * created_at
 
 ### [[user|#user]]
-Only basic information. Detailed user profile is handeled by exteral user managment service. There are a lot of FK on this table, so it's better not to delete rows from it, but just mask name, email and avatar with some stub values
+only basic information. Detailed user profile is handeled by exteral user managment service. There are a lot of FK on this table, so it's better not to delete rows from it, but just mask name, email and avatar with some stub values
 * id
 * name
 * email
@@ -147,12 +147,12 @@ reference of twin classes. Created within the domain area. For example, for the 
 * [tag_data_list_id](#tag_data_list) - 
 
 ### [[twin_class_child_map|#twin_class_child_map]]
-A table containing a mapping of the child twin_classes for each parent twin_class. For example `STORAGE` -> `PROJECT_STORAGE`
+a table containing a mapping of the child twin_classes for each parent twin_class. For example `STORAGE` -> `PROJECT_STORAGE`
 * [twin_class_id](#twin_class)
 * [child_twin_class_id](#twin_class)
 
 ### [[twin_class_extends_map|#twin_class_extends_map]]
-A table containing a mapping of the twin_class extensions for each twin_class. For example `PROJECT_STORAGE` -> `STORAGE`
+a table containing a mapping of the twin_class extensions for each twin_class. For example `PROJECT_STORAGE` -> `STORAGE`
 * [twin_class_id](#twin_class)
 * [extends_twin_class_id](#twin_class)
 
