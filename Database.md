@@ -100,6 +100,7 @@ all objects that can be created in different entities of the `twin_class` table
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### [[twin_attachment|#twin_attachment]]
+various files that can be used by a twin object (pictures, documentation, etc.)
 * id
 * [twin_id](#twin)
 * [twinflow_transition_transition_id](#twinflow_transition) - if the attachment was added during the transition
@@ -120,6 +121,7 @@ aliases to identify twins inside business account. A twin's key may change when 
 * created_at
 
 ### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
+number of identical twin names in different business accounts
 * id
 * [twin_class_id](#twin_class)
 * [business_account_id](#business_account) - different business accounts can have the same short names for their twins. Therefore, counters are maintained by class and business account. For example, one company may have a TOOL-34 (chainsaw) and a second company may have a TOOL-34 (hammer drill)
@@ -145,10 +147,12 @@ reference of twin classes. Created within the domain area. For example, for the 
 * [tag_data_list_id](#tag_data_list) - 
 
 ### [[twin_class_child_map|#twin_class_child_map]]
+A table containing a mapping of the child twin_classes for each parent twin_class. For example `STORAGE` -> `PROJECT_STORAGE`
 * [twin_class_id](#twin_class)
 * [child_twin_class_id](#twin_class)
 
 ### [[twin_class_extends_map|#twin_class_extends_map]]
+A table containing a mapping of the twin_class extensions for each twin_class. For example `PROJECT_STORAGE` -> `STORAGE`
 * [twin_class_id](#twin_class)
 * [extends_twin_class_id](#twin_class)
 
@@ -166,6 +170,7 @@ sets of fields that twins of giver class have
 * required
 
 ### [[twin_class_owner_type|#twin_class_owner_type]]
+a list of possible owners for each twin_class. For example `domainUser`, `domainBusinessAccount` and other
 * id
 
 ### [[twin_class_schema|#twin_class_schema]] 
@@ -178,11 +183,13 @@ schemas for grouping class types. Allows you to limit the set of twin classes th
 * created_at
 
 ### [[twin_class_schema_map|#twin_class_schema_map]]
+standard scheme for a specific class
 * id
 * [twin_class_schema_id](#twin_class_schema)
 * [twin_class_id](#twin_class)
 
 ### [[twin_comment|#twin_comment]]
+any comments that may add to the various twin
 * id
 * [twin_id](#twin)
 * [created_by_user_id](#user)
