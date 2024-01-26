@@ -213,11 +213,13 @@ field values ​​for the class
 * value
 
 ### [[twin_field_data_list|#twin_field_data_list]]
+is a connecting table between the twin field and the data list option
 * id
 * [twin_field_id](#twin_field)
 * [data_list_option_id](#data_list_option)
 
 ### [[twin_field_history|#twin_field_history]]
+logging changes to twins fields (old value and new value)
 * id
 * [twin_field_id](#twin_field)
 * [author_user_id](#user)
@@ -226,6 +228,7 @@ field values ​​for the class
 * changed_at
 
 ### [[twin_field_user|#twin_field_user]]
+custom fields in twin_field table
 * id
 * [twin_field_id](#twin_field)
 * [user_id](#user)
