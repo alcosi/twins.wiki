@@ -13,7 +13,7 @@ some kind of class area for different domain names, where we will integrate our 
 * [permission_schema_id](#permission_schema) - global domain permission schema. Will be used for out-of-business-account requests 
 * [twinflow_schema_id](#twinflow_schema) - global domain twinflow schema. Will be used for out-of-business-account requests 
 * [twin_class_schema_id](#twin_class_schema) - global domain twin_class schema. Will be used for out-of-business-account requests
-* [business_account_template_twin_id](#twin) - 
+* [business_account_template_twin_id](#twin) - a template that will be used when creating new business accounts. Within this created template (twin), you can create unique fields in (twin_class_field) that take into account only this business account
 * created_at
 * description
 
