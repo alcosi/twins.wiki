@@ -312,6 +312,8 @@ A status can belong to several groups at once. this will allow more flexible fil
 * minutes_spent
 
 ### [[link|#link]]
+data level: `domain`
+
 links between classes of twins
 * id
 * [domain_id](#domain)
@@ -325,6 +327,8 @@ links between classes of twins
 * mandatory
 
 ### [[link_tree|#link_tree]]
+data level: `domain`
+
 directory of trees (hierarchies) of links. twin_class itself is not used to organize hierarchies, instead hierarchies of relationships between classes are used
 * id
 * [domain_id](#domain)
@@ -334,12 +338,16 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * created_ad
 
 ### [[link_tree_node|#link_tree_node]]
+data level: `domain`
+
 * id
 * [link_tree_id](#link_tree)
 * depth
 * [link_id](#link)
 
 ### [[link_trigger|#link_trigger]]
+data level: `domain`
+
 * id
 * [link_id](#link)
 * order
@@ -347,6 +355,8 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
 * link_trigger_params
 
 ### [[link_type|#link_type]]
+data level: `system`
+
 * id
     * OneToOne
     * ManyToOne
@@ -354,6 +364,8 @@ directory of trees (hierarchies) of links. twin_class itself is not used to orga
     * ManyToMany
 
 ### [[link_validator|#link_validator]]
+data level: `domain`
+
 * id
 * [link_id](#link)
 * order
