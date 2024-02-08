@@ -737,6 +737,8 @@ Notes:
     3. twin_class/twin_transition level (basic CRUDT from the first example or SPRINT_RELEASE for example)
 
 ### [[permission|#permission]]
+data level: `system`,`domain`
+
 permission guide   
 * id
 * key `comment_add, comment_delete, tool_add, tool_read, work_delete, watcher_add, twin_field_edit`
@@ -745,6 +747,8 @@ permission guide
 * description
 
 ### [[permission_group|#permission_group]]
+data level: `system`,`domain`
+
 * id `comment, attachment, tool, watcher, twin, twin_field`
 * [domain_id](#domain) `elpmee, global, ext-jira`
 * [twin_class_id](#twin_class) `none, work, project, tool`
@@ -753,6 +757,8 @@ permission guide
 * description
 
 ### [[permission_schema|#permission_schema]] 
+data level: `domain`
+
 schemes for grouping permissions. Allows you to share settings between spaces
 * id
 * [domain_id](#domain)
@@ -763,6 +769,8 @@ schemes for grouping permissions. Allows you to share settings between spaces
 * [created_by_user_id](#user)
 
 ### [[permission_schema_user|#permission_schema_user]]
+data level: `operational`
+
 linking users to rights within a schema
 * id
 * [permission_schema_id](#permission_schema)
@@ -772,6 +780,8 @@ linking users to rights within a schema
 * [granted_by_user_id](#user)
 
 ### [[permission_schema_user_group|#permission_schema_user_group]]
+data level: `domain`,`operational`
+
 linking user groups to rights within a schema
 * id
 * [permission_schema_id](#permission_schema)
