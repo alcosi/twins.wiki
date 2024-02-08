@@ -60,6 +60,8 @@ mapping users of this domain. Also, these users can log into a business account 
 * created_at
 
 ### [[user|#user]]
+data level: `operational`
+
 only basic information. Detailed user profile is handeled by exteral user managment service. There are a lot of FK on this table, so it's better not to delete rows from it, but just mask name, email and avatar with some stub values
 * id
 * name
@@ -68,6 +70,8 @@ only basic information. Detailed user profile is handeled by exteral user managm
 * created_at
 
 ### [[user_group|#user_group]]
+data level: `domain`,(`system`,`operational` can be some templates) 
+
 allows you to configure personal groups for the selected account type `businessAccountScopeBusinessAccountManage`, `domainScopeDomainManage` and `domainScopeBusinessAccountManage` on the domain and add a user to them
 * id
 * [domain_id](#domain)
@@ -76,14 +80,9 @@ allows you to configure personal groups for the selected account type `businessA
 * [user_group_type_id](#user_group_type)
 * description
 
-### [[user_group_type|#user_group_type]]
-list of group types for users
-* id
-* name
-* [slugger_featurer_id](#featurer) - a **featurer** that checks current group db config and manages user entering/exiting
-* slugger_params
-
 ### [[user_group_map|#user_group_map]]
+data level: `operational`
+
 user's attitude to business account and group type
 * id
 * [user_group_id](#user_group)
@@ -91,6 +90,15 @@ user's attitude to business account and group type
 * [user_id](#user)
 * added_at
 * [added_by_user_id](#user)
+
+### [[user_group_type|#user_group_type]]
+data level: `system`
+
+list of group types for users
+* id
+* name
+* [slugger_featurer_id](#featurer) - a **featurer** that checks current group db config and manages user entering/exiting
+* slugger_params
 
 ## Twin core
 
@@ -112,7 +120,7 @@ all objects that can be created in different entities of the `twin_class` table
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### [[twin_attachment|#twin_attachment]]
-data level: `operational`, (`domain`/`system` can be some templates)
+data level: `operational`,(`domain`/`system` can be some templates)
 
 various files that can be used by a twin object (pictures, documentation, etc.)
 * id
