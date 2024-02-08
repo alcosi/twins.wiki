@@ -623,29 +623,39 @@ widget settings on card
 ## Internationalization
 
 ### [[i18n|#i18n]]
+data level: `domain`
+
 * id
 * name
 * key
 * [i18n_type_id](#i18n_type)
 
 ### [[i18n_locale|#i18n_locale]]
+data level: `system`
+
 * locale
 * name
 * active
 
 ### [[i18n_translation|#i18n_translation]]
+data level: `domain`
+
 * [i18n_id](#i18n)
 * locale
 * translation
 * usage_counter
 
 ### [[i18n_translation_bin|#i18n_translation_bin]]
+data level: `domain`
+
 for storing binary translation data, such as pictures
 * [i18n_id](#i18n)
 * locale
 * translation
 
 ### [[i18n_translation_style|#i18n_translation_style]]
+data level: `domain`
+
 * id
 * [i18n_id](#i18n)
 * locale
@@ -656,6 +666,8 @@ for storing binary translation data, such as pictures
 * link
 
 ### [[i18n_type|#i18n_type]]
+data level: `system`
+
 * id
 * name
 
