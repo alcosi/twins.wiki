@@ -623,6 +623,7 @@ data level: `domain`
 
 ### [[twinflow_transition_trigger|#twinflow_transition_trigger]]
 data level: `domain`
+
 * id
 * [twinflow_transition_id](#twinflow_transition)
 * order
@@ -630,6 +631,8 @@ data level: `domain`
 * transition_trigger_params
 
 ### [[twinflow_transition_validator|#twinflow_transition_validator]]
+data level: `domain`
+
 * id
 * [twinflow_transition_id](#twinflow_transition)
 * order
