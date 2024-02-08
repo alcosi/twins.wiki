@@ -1,5 +1,23 @@
 ## Domains and business accounts
 
+### [[business_account|#business_account]]
+data level: `domain`
+
+directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
+* id
+* name
+* [owner_user_group_id](#owner_user_group) - a group that includes business account owners. they have the highest rights
+* created_at
+
+### [[business_account_user|#business_account_user]]
+data level: `domain`
+
+employees of this business account (mapping is required to form the assigner list)
+* id
+* [business_account_id](#business_account)
+* [user_id](#user)
+* created_at
+
 ### [[domain|#domain]]
 data level: `domain`
 
@@ -38,20 +56,6 @@ data level: `domain`
 mapping users of this domain. Also, these users can log into a business account that is located on the domain
 * id
 * [domain_id](#domain)
-* [user_id](#user)
-* created_at
-
-### [[business_account|#business_account]]
-directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
-* id
-* name
-* [owner_user_group_id](#owner_user_group) - a group that includes business account owners. they have the highest rights
-* created_at
-
-### [[business_account_user|#business_account_user]]
-employees of this business account (mapping is required to form the assigner list)
-* id
-* [business_account_id](#business_account)
 * [user_id](#user)
 * created_at
 
