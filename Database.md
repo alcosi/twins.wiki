@@ -2,6 +2,7 @@
 
 ### [[domain|#domain]]
 data level: `domain`
+
 some kind of class area for different domain names, where we will integrate our application
 * id
 * key `elpmee, ext_jira, alcosi`
