@@ -412,7 +412,7 @@ common storage for all kinds of lists
 * attribute_4_key
 
 ### [[data_list_options|#data_list_options]]
-data level: `domain`,`operational`
+data level: `domain`,`operational` where field `business_account_id` not null
 
 * id
 * [data_list_id](#data_list)
@@ -428,6 +428,8 @@ data level: `domain`,`operational`
 * [business_account_id](#business_account)
 
 ### [[data_list_option_status|#data_list_option_status]]
+data level: `domain`
+
 * id
 
 ## Twin transitions
