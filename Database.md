@@ -650,6 +650,7 @@ data level: `domain`
 ## **UI**
 
 ### [[widget|#widget]]
+
 a directory of widgets that can be used to display data on a twin. The logic for displaying the widget on the client is bound to key.
 * id
 * key (`DescriptionList, RichTextPanel, LinksTable`)
