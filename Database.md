@@ -95,6 +95,8 @@ user's attitude to business account and group type
 ## Twin core
 
 ### [[twin|#twin]]
+data level: `operational`, (`domain`/`system` can be some templates)
+
 all objects that can be created in different entities of the `twin_class` table
 * id
 * [twin_class_id](#twin_class)
@@ -110,6 +112,8 @@ all objects that can be created in different entities of the `twin_class` table
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
 
 ### [[twin_attachment|#twin_attachment]]
+data level: `operational`, (`domain`/`system` can be some templates)
+
 various files that can be used by a twin object (pictures, documentation, etc.)
 * id
 * [twin_id](#twin)
@@ -123,6 +127,8 @@ various files that can be used by a twin object (pictures, documentation, etc.)
 * description
 
 ### [[twin_business_account_alias|#twin_business_account_alias]]
+data level: `operational`
+
 aliases to identify twins inside business account. A twin's key may change when it is moved to another class. Or an additional identifier may appear when linking a twin to space. Alias ​​is unique within a business_account. For example, TOOL-12, SPRINT-134
 * id
 * [business_account_id](#business_account) - UNIQ
@@ -131,6 +137,8 @@ aliases to identify twins inside business account. A twin's key may change when 
 * created_at
 
 ### [[twin_business_account_alias_counter|#twin_business_account_alias_counter]]
+data level: `operational`
+
 number of identical twin names in different business accounts
 * id
 * [twin_class_id](#twin_class)
@@ -138,6 +146,8 @@ number of identical twin names in different business accounts
 * alias_counter
 
 ### [[twin_class|#twin_class]]
+data level: `domain`, (`system` can be some templates)
+
 reference of twin classes. Created within the domain area. For example, for the elpmee domain, these will be: `PROJECT, TOOL, WORK, MATERIAL`
 * id
 * [domain_id](#domain)
@@ -157,16 +167,22 @@ reference of twin classes. Created within the domain area. For example, for the 
 * [tag_data_list_id](#tag_data_list) - 
 
 ### [[twin_class_child_map|#twin_class_child_map]]
+data level: `official`
+
 a table containing a mapping of the child twin_classes for each parent twin_class. For example `STORAGE` -> `PROJECT_STORAGE`
 * [twin_class_id](#twin_class)
 * [child_twin_class_id](#twin_class)
 
 ### [[twin_class_extends_map|#twin_class_extends_map]]
+data level: `official`
+
 a table containing a mapping of the twin_class extensions for each twin_class. For example `PROJECT_STORAGE` -> `STORAGE`
 * [twin_class_id](#twin_class)
 * [extends_twin_class_id](#twin_class)
 
 ### [[twin_class_field|#twin_class_field]]
+data level: `domain`, (`system` can be some templates)
+
 sets of fields that twins of giver class have
 * id
 * [twin_class_id](#twin_class)
@@ -180,10 +196,14 @@ sets of fields that twins of giver class have
 * required
 
 ### [[twin_class_owner_type|#twin_class_owner_type]]
+data level: `system`
+
 a list of possible owners for each twin_class. For example `domainUser`, `domainBusinessAccount` and other
 * id
 
 ### [[twin_class_schema|#twin_class_schema]] 
+data level: `operational`
+
 schemas for grouping class types. Allows you to limit the set of twin classes that can be created in the system or inside space
 * id
 * [domain_id](#domain)
@@ -193,12 +213,16 @@ schemas for grouping class types. Allows you to limit the set of twin classes th
 * created_at
 
 ### [[twin_class_schema_map|#twin_class_schema_map]]
+data level: `operational`
+
 standard scheme for a specific class
 * id
 * [twin_class_schema_id](#twin_class_schema)
 * [twin_class_id](#twin_class)
 
 ### [[twin_comment|#twin_comment]]
+data level: `operational`
+
 any comments that may add to the various twin
 * id
 * [twin_id](#twin)
@@ -208,6 +232,8 @@ any comments that may add to the various twin
 * changed_at
 
 ### [[twin_domain_alias|#twin_domain_alias]]
+data level: `domain`
+
 aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * id
 * [domain_id](#domain) - UNIQ
