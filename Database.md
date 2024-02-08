@@ -39,7 +39,7 @@ some kind of class area for different domain names, where we will integrate our 
 
 
 ### [[domain_business_account|#domain_business_account]]
-data level: `domain`
+data level: `operational`
 
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
@@ -51,7 +51,7 @@ one business account (legal person) can be connected to different domains (altho
 * created_at
 
 ### [[domain_user|#domain_user]]
-data level: `domain`
+data level: `operational`
 
 mapping users of this domain. Also, these users can log into a business account that is located on the domain
 * id
@@ -662,6 +662,8 @@ for storing binary translation data, such as pictures
 ## Featurers
 
 ### [[featurer|#featurer]]
+data level: `system`
+
 * id
 * [featurer_type_id](#featurer_type)
 * class
@@ -669,12 +671,16 @@ for storing binary translation data, such as pictures
 * description
 
 ### [[featurer_injections|#featurer_injections]]
+data level: `system`
+
 * id
 * [injector_featurer_id](#featurer)
 * injector_params
 * description
 
 ### featurer_param
+data level: `system`
+
 * [featurer_id](#featurer)
 * key
 * [featurer_param_type_id](#featurer_param_type)
@@ -684,12 +690,16 @@ for storing binary translation data, such as pictures
 * description
 
 ### [[featurer_param_type|#featurer_param_type]]
+data level: `system`
+
 * id
 * regexp
 * example
 * description
 
 ### [[featurer_type|#featurer_type]]
+data level: `system`
+
 * id
 * name
 * description
@@ -764,6 +774,7 @@ data level: `system`
 * description
 
 ### [[error|#error]]
+data level: `system`
 * id
 * code_local
 * cole_external
