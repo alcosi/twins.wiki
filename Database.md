@@ -481,6 +481,8 @@ data level: `domain`
 ## Twin transitions
 
 ### [[twin_factory|#twin_factory]]
+data level: `domain`
+
 * id
 * key
 * [domain_id](#domain)
@@ -488,6 +490,8 @@ data level: `domain`
 * [description_i18n_id](#i18n)
 
 ### [[twin_factory_condition|#twin_factory_condition]]
+data level: `domain`
+
 * id
 * [twin_factory_condition_set_id](#twin_factory_condition_set)
 * [conditioner_featurer_id](#featurer)
@@ -497,11 +501,15 @@ data level: `domain`
 * description
 
 ### [[twin_factory_condition_set|#twin_factory_condition_set]]
+data level: `domain`
+
 * id
 * name
 * description
 
 ### [[twin_factory_multiplier|#twin_factory_multiplier]]
+data level: `domain`
+
 * id
 * [twin_factory_id](#twin_factory)
 * [input_twin_class_id](#twin_class)
@@ -510,6 +518,8 @@ data level: `domain`
 * comment
 
 ### [[twin_factory_pipeline|#twin_factory_pipeline]]
+data level: `domain`
+
 * id
 * [twin_factory_id](#twin_factory)
 * [input_twin_class_id](#twin_class)
@@ -522,6 +532,8 @@ data level: `domain`
 * description
 
 ### [[twin_factory_pipeline_step|#twin_factory_pipeline_step]]
+data level: `domain`
+
 * id
 * [twin_factory_pipeline_id](#twin_factory_pipeline)
 * order
