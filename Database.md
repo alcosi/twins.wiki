@@ -397,6 +397,8 @@ there may be different roles for different twin_classes. For example, PROJECT in
 * created_at
 
 ### [[data_list|#data_list]]
+data level: `domain`
+
 common storage for all kinds of lists
 * id
 * name
@@ -410,6 +412,8 @@ common storage for all kinds of lists
 * attribute_4_key
 
 ### [[data_list_options|#data_list_options]]
+data level: `domain`,`operational`
+
 * id
 * [data_list_id](#data_list)
 * option
@@ -752,6 +756,8 @@ linking space-roles to rights within the scheme
 ## Others
 
 ### [[channel|#channel]]
+data level: `system`
+
 * id
 * description
 
