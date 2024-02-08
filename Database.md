@@ -20,7 +20,9 @@ some kind of class area for different domain names, where we will integrate our 
 * description
 
 
-### [[domain_business_account|#domain_business_account]] (domain)
+### [[domain_business_account|#domain_business_account]]
+data level: `domain`
+
 one business account (legal person) can be connected to different domains (although, most likely, domains will be separated into different database instances for security)
 * id
 * [domain_id](#domain)
