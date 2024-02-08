@@ -242,6 +242,8 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * created_at
 
 ### [[twin_field|#twin_field]]
+data level: `operational`,(`domain`/`system` can be some templates)
+
 field values ​​for the class
 * id
 * [twin_id](#twin)
@@ -249,27 +251,24 @@ field values ​​for the class
 * value
 
 ### [[twin_field_data_list|#twin_field_data_list]]
+data level: `operational`,(`domain`/`system` can be some templates)
+
 is a connecting table between the twin field and the data list option
 * id
 * [twin_field_id](#twin_field)
 * [data_list_option_id](#data_list_option)
 
-### [[twin_field_history|#twin_field_history]]
-logging changes to twins fields (old value and new value)
-* id
-* [twin_field_id](#twin_field)
-* [author_user_id](#user)
-* old_value
-* new_value
-* changed_at
-
 ### [[twin_field_user|#twin_field_user]]
+data level: `operational`,(`domain`/`system` can be some templates)
+
 custom fields in twin_field table
 * id
 * [twin_field_id](#twin_field)
 * [user_id](#user)
 
 ### [[twin_link|#twin_link]]
+data level: `operational`,(`domain`/`system` can be some templates)
+
 * id
 * [src_twin_id](#twin)
 * [dst_twin_id](#twin)
@@ -278,12 +277,16 @@ custom fields in twin_field table
 * created_at
 
 ### [[twin_marker|#twin_marker]]
+data level: `operational`,(`domain`/`system` can be some templates)
+
 * id
 * [twin_id](#twin)
 * [marker_data_list_option_id](#data_list_option)
 * created_at
 
 ### [[twin_status|#twin_status]]
+data level: `domain`
+
 * id
 * [twins_class_id](#twins_class)
 * [name_i18n_id](#i18n)
@@ -293,6 +296,8 @@ custom fields in twin_field table
 * key
 
 ### [[twin_status_group|#twin_status_group]]
+data level: `domain`
+
 * id
 * [domain_id](#domain)
 * key
@@ -300,12 +305,16 @@ custom fields in twin_field table
 * description
 
 ### [[twin_status_group_map|#twin_status_group_map]]
+data level: `domain`
+
 A status can belong to several groups at once. this will allow more flexible filtering of twins
 * id
 * [twin_status_id](#twin_status)
 * [twin_status_group_id](#twin_status_group)
 
 ### [[twin_status_transition_trigger|#twin_status_transition_trigger]] 
+data level: `domain`
+
 * id
 * [twin_status_id](#twin_status)
 * [twin_status_transition_type_id](#twin_status_transition_type)
@@ -315,21 +324,29 @@ A status can belong to several groups at once. this will allow more flexible fil
 * active
 
 ### [[twin_status_transition_type|#twin_status_transition_type]] 
+data level: `domain`
+
 * id
 
 ### [[twin_tag|#twin_tag]] 
+data level: `operational`
+
 * id
 * [twin_id](#twin)
 * [tag_data_list_option_id](#data_list_option)
 * created_at
 
 ### [[twin_watcher|#twin_watcher]]
+data level: `operational`
+
 * id
 * [twin_id](#twin)
 * [watcher_user_id](#user)
 * added_at
 
 ### [[twin_work|#twin_work]]
+data level: `operational`
+
 встроенный time-треккинг
 * id
 * [twin_id](#twin)
@@ -546,6 +563,8 @@ data level: `domain`
 * optional
 
 ### [[twinflow|#twinflow]]
+data level: `domain`
+
 workflows through which the movement of twins is possible. There can be different twinflows for the same twin_class, but only one will be active and bound via twinflow_schema
 * id
 * [twin_class_id](#twin_class)
@@ -556,6 +575,8 @@ workflows through which the movement of twins is possible. There can be differen
 * [initial_twin_status_id](#twin_status)
 
 ### [[twinflow_schema|#twinflow_schema]]
+data level: `domain`
+
 schemes for grouping processes. Allows you to share settings between spaces
 * id
 * [domain_id](#domain)
@@ -566,12 +587,16 @@ schemes for grouping processes. Allows you to share settings between spaces
 * created_at
 
 ### [[twinflow_schema_map|#twinflow_schema_map]]
+data level: `domain`
+
 * id
 * [twinflow_schema_id](#twinflow_schema)
 * [twin_class_id](#twin_class)
 * [twinflow_id](#twinflow)
 
 ### [[twinflow_transition|#twinflow_transition]]
+data level: `domain`
+
 transitions between statuses within twinflow
 * id
 * [twinflow_id](#twinflow)
@@ -591,10 +616,13 @@ transitions between statuses within twinflow
 
 
 ### [[twinflow_transition_alias|#twinflow_transition_alias]]
+data level: `domain`
+
 * id
 * [domain_id](#domain)
 
 ### [[twinflow_transition_trigger|#twinflow_transition_trigger]]
+data level: `domain`
 * id
 * [twinflow_transition_id](#twinflow_transition)
 * order
