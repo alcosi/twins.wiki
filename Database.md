@@ -499,7 +499,7 @@ data level: `domain`,`operational` where field `business_account_id` not null
 * [business_account_id](#business_account)
 
 ### [[data_list_option_status|#data_list_option_status]]
-data level: `domain`
+data level: `system`
 
 * id
 
