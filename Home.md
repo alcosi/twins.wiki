@@ -4,4 +4,4 @@
 
 ### Elpmee
  * [TOOLS Classes diagram.pdf](https://github.com/alcosi/twins/files/14277435/TwinClass_TOOL.pdf)
- * [SUPPLY Classes diagram.pdf](https://github.com/alcosi/twins/files/14278498/Elpmee.TwinClasses-SUPPLY.pdf)
+ * [Elpmee TwinClasses-SUPPLY.pdf](https://github.com/alcosi/twins/files/14331184/Elpmee.TwinClasses-SUPPLY.pdf)
