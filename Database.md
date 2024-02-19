@@ -1,3 +1,9 @@
+## Data level
+### `system` - In the system level table you need to enter data without which the Twins application cannot work. This data is inserted into tables when they are created and always exists (for example: basic twin classes of User and Business account)
+### `domain` - Domain level tables contain data that is necessary for the operation of a specific application on a Twins project, for example elpmee. The data represents the structure and logic of the project, building relationships between entities (for example: users of groups)
+### `operational` - Data for operational level tables are specific application objects that are children of the domain level (for example: users)
+### Some tables may contain different levels of data, for example `twins_class` and `system` and `domain`. 
+
 ## Domains and business accounts
 
 ### [[business_account|#business_account]]
