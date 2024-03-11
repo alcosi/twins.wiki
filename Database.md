@@ -124,6 +124,13 @@ all objects that can be created in different entities of the `twin_class` table
 * created_at
 * [owner_business_account_id](#business_account) - if twin_class owner is domainBusinessAccount field will be filled with business account id, otherwise it will be null
 * [owner_user_id](#user) - if twin_class owner is domainUser field will be filled with user id, otherwise it will be null
+* [view_permission_id](#permission) - This field helps to set extra permission, needed to view twin 
+* [permission_schema_space_id](#twin) - Link to twin, which manages permissions (and it is upper in hierarchy)
+* [twinflow_schema_space_id](#twin) - Link to twin, which manages twinflow (and it is upper in hierarchy)
+* [twin_class_schema_space_id](#twin) - Link to twin, which manages twin-class schema (and it is upper in hierarchy)
+* [alias_space_id](#twin) - Link to twin, which manages alias (and it is upper in hierarchy)
+
+
 
 ### [[twin_attachment|#twin_attachment]]
 data level: `operational`,(`domain`/`system` can be some templates)
