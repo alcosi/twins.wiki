@@ -173,7 +173,6 @@ reference of twin classes. Created within the domain area. For example, for the 
 * id
 * [domain_id](#domain)
 * key - a unique key within the domain. Some logic in the UI part can be attached to it, so it should not change arbitrarily
-* space - if true, then the twins of this class are the base abstractions for domain. For example Project for JIRA
 * abstract - if true, then not twin of given class can be created. Abstract classes must be extended
 * [head_twin_class_id](#twin_class) - link to head (parent) class. It should be used in case, when twins of some class can not exist without some parent twin. Example: Task and Sub-task
 * [extends_twin_class_id](#twin_class) - link to extends class. All fields and links will be valid for current class. 
@@ -186,6 +185,12 @@ reference of twin classes. Created within the domain area. For example, for the 
 * domain_alias_counter - counter is used for generating twin alise on domain level
 * [marker_data_list_id](#marker_data_list) - 
 * [tag_data_list_id](#tag_data_list) - 
+* [permission_schema_space] - if true then twins of current class can have own permission_schema and this schema will cover children twins
+* [twinflow_schema_space] - if true then twins of current class can have own twinflow_schema and this schema will cover children twins
+* [twin_class_schema_space] - if true then twins of current class can have own twin_class_schema and this schema will cover children twins
+* [alias_space] - if true then twins of current class must have own alias key and this key  will be used to generate alias for children twins
+* [view_permission_id](#permission) - This field helps to set extra permission, needed to view twins of given class 
+
 
 ### [[twin_class_child_map|#twin_class_child_map]]
 data level: `official`
