@@ -185,10 +185,10 @@ reference of twin classes. Created within the domain area. For example, for the 
 * domain_alias_counter - counter is used for generating twin alise on domain level
 * [marker_data_list_id](#marker_data_list) - 
 * [tag_data_list_id](#tag_data_list) - 
-* [permission_schema_space] - if true then twins of current class can have own permission_schema and this schema will cover children twins
-* [twinflow_schema_space] - if true then twins of current class can have own twinflow_schema and this schema will cover children twins
-* [twin_class_schema_space] - if true then twins of current class can have own twin_class_schema and this schema will cover children twins
-* [alias_space] - if true then twins of current class must have own alias key and this key  will be used to generate alias for children twins
+* permission_schema_space - if true then twins of current class can have own permission_schema and this schema will cover children twins
+* twinflow_schema_space - if true then twins of current class can have own twinflow_schema and this schema will cover children twins
+* twin_class_schema_space - if true then twins of current class can have own twin_class_schema and this schema will cover children twins
+* alias_space - if true then twins of current class must have own alias key and this key  will be used to generate alias for children twins
 * [view_permission_id](#permission) - This field helps to set extra permission, needed to view twins of given class 
 
 
@@ -309,6 +309,12 @@ data level: `operational`,(`domain`/`system` can be some templates)
 * [twin_id](#twin)
 * [marker_data_list_option_id](#data_list_option)
 * created_at
+
+### [[twin_role|#twin_role]]
+data level: `domain`
+
+* id - assignee, creator, watcher
+
 
 ### [[twin_status|#twin_status]]
 data level: `domain`
@@ -902,6 +908,18 @@ linking space-roles to rights within the scheme
 * [space_role_id](#space_role) `worker, developer, QA`
 * granted_at
 * [granted_by_user_id](#user)
+
+### [[permission_schema_twin_role|#permission_schema_twin_role]]
+linking twin-roles to rights within the scheme
+* id
+* [permission_schema_id](#permission_schema) - restriction schema
+* [permission_id](#permission) - restriction name
+* [twin_class_id](#twin_class) link to twin-class restricted with this permission
+* [twin_role_id](#twin_role) - role for access to twins of selected twin-class
+* [granted_by_user_id](#user)
+* granted_at
+
+
 
 ## Others
 
