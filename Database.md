@@ -111,8 +111,8 @@ list of group types for users
 ### [[user_status|#user_status]]
 data level: `system`
 
-default status options that a user can have (`active`, `deleted`, `blocked`)
-* id
+default status options that a user can have. By default is `active`
+* id `active`, `deleted`, `blocked`
 
 ## Twin core
 
@@ -154,6 +154,8 @@ various files that can be used by a twin object (pictures, documentation, etc.)
 * external_id
 * title
 * description
+* twin_comment_id
+* twin_class_field_id
 
 ### [[twin_business_account_alias|#twin_business_account_alias]]
 data level: `operational`
