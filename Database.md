@@ -64,6 +64,7 @@ mapping users of this domain. Also, these users can log into a business account 
 * [domain_id](#domain)
 * [user_id](#user)
 * created_at
+* [i18n_locale_id](#i18n_locale)
 
 ### [[user|#user]]
 data level: `operational`
