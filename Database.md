@@ -5,7 +5,7 @@
 * Some tables may contain different levels of data, for example `twins_class` and `system` and `domain`. 
 
 ## Domains and business accounts
-
+<div class="table_aaa">
 ### [[business_account|#business_account]]
 data level: `domain`
 
@@ -14,7 +14,7 @@ directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid 
 * name
 * [owner_user_group_id](#owner_user_group) - a group that includes business account owners. they have the highest rights
 * created_at
-
+</div>
 ### [[business_account_user|#business_account_user]]
 data level: `domain`
 
