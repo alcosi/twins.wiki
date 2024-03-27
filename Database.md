@@ -55,6 +55,7 @@ one business account (legal person) can be connected to different domains (altho
 * [twinflow_schema_id](#twinflow_schema) - Twinflow schema inside business account
 * [twin_class_schema_id](#twin_class_schema) - TwinClass schema inside business account
 * created_at
+* [default_i18n_locale_id](#i18n_locale) - Default locale (example: 'en')
 
 ### [[domain_user|#domain_user]]
 data level: `operational`
@@ -64,7 +65,7 @@ mapping users of this domain. Also, these users can log into a business account 
 * [domain_id](#domain)
 * [user_id](#user)
 * created_at
-* [i18n_locale_id](#i18n_locale)
+* [i18n_locale_id](#i18n_locale) - Locale (example: 'en')
 
 ### [[user|#user]]
 data level: `operational`
