@@ -108,6 +108,12 @@ list of group types for users
 * [slugger_featurer_id](#featurer) - a **featurer** that checks current group db config and manages user entering/exiting
 * slugger_params
 
+### [[user_status|#user_status]]
+data level: `system`
+
+default status options that a user can have (`active`, `deleted`, `blocked`)
+* id
+
 ## Twin core
 
 ### [[twin|#twin]]
