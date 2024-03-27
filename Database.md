@@ -24,7 +24,7 @@ employees of this business account (mapping is required to form the assigner lis
 * [user_id](#user)
 * created_at
 
-table: ### [[domain|#domain]]
+### [[domain|#domain]]
 data level: `domain`
 
 some kind of class area for different domain names, where we will integrate our application
