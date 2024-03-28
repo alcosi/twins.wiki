@@ -7,7 +7,6 @@
 ## Domains and business accounts
 ### [[business_account|#business_account]]
 data level: `domain`
-
 directory of companies / legal entities. For example, BuildThemUp or Zaha Hadid Architect
 * id
 * name
