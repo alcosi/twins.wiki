@@ -275,7 +275,7 @@ aliases to identify twins inside domain. Alias ​​is unique within a domain.
 * alias - UNIQ
 * created_at
 
-### [[twin_field|#twin_field]]
+### [[twin_field_simple|#twin_field_simple]]
 data level: `operational`,(`domain`/`system` can be some templates)
 
 field values ​​for the class
@@ -287,17 +287,19 @@ field values ​​for the class
 ### [[twin_field_data_list|#twin_field_data_list]]
 data level: `operational`,(`domain`/`system` can be some templates)
 
-is a connecting table between the twin field and the data list option
+is a connecting table between the twin, twin_class_field and data_list_option
 * id
-* [twin_field_id](#twin_field)
+* [twin_id](#twin)
+* [twin_class_field_id](#twin_class_field)
 * [data_list_option_id](#data_list_option)
 
 ### [[twin_field_user|#twin_field_user]]
 data level: `operational`,(`domain`/`system` can be some templates)
 
-custom fields in twin_field table
+custom fields in table
 * id
-* [twin_field_id](#twin_field)
+* [twin_id](#twin)
+* [twin_class_field_id](#twin_class_field)
 * [user_id](#user)
 
 ### [[twin_link|#twin_link]]
