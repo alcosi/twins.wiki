@@ -1,8 +1,8 @@
 | TABLE | SCOPE | COMMENT | CREATOR |
 |-------|-------|---------|---------|
-|business_account||||
-|business_account_user||||
-|channel||||
+|business_account|USER||-|
+|business_account_user|USER||-|
+|channel|TWINS||-|
 |cud||||
 |data_list||||
 |data_list_option||||
