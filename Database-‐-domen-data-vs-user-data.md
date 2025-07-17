@@ -1,16 +1,6 @@
-DOMEN-SCOPE
+# **TWINS-SCOPE**
 
-USER-SCOPE
-
-business_account
-business_account_user
-channel
-cud
-data_list
-data_list_option
-data_list_option_status
-data_list_subset
-data_list_subset_option
+# **DOMEN-SCOPE**
 domain
 domain_business_account
 domain_locale
@@ -18,26 +8,6 @@ domain_status
 domain_type
 domain_type_twin_class_owner_type
 domain_user
-draft
-draft_history
-draft_status
-draft_twin_attachment
-draft_twin_erase
-draft_twin_erase_status
-draft_twin_field_boolean
-draft_twin_field_data_list
-draft_twin_field_simple
-draft_twin_field_simple_non_indexed
-draft_twin_field_user
-draft_twin_link
-draft_twin_marker
-draft_twin_persist
-draft_twin_tag
-email_sender
-eraseflow
-eraseflow_link_cascade
-error
-event
 face
 face_component
 face_component_type
@@ -64,6 +34,40 @@ face_wt001_column
 face_wt002
 face_wt002_button
 face_wt003
+
+# **MIXED-SCOPE**
+data_list
+data_list_option
+data_list_option_status
+data_list_subset
+data_list_subset_option
+
+# **USER-SCOPE**
+draft
+draft_history
+draft_status
+draft_twin_attachment
+draft_twin_erase
+draft_twin_erase_status
+draft_twin_field_boolean
+draft_twin_field_data_list
+draft_twin_field_simple
+draft_twin_field_simple_non_indexed
+draft_twin_field_user
+draft_twin_link
+draft_twin_marker
+draft_twin_persist
+draft_twin_tag
+
+business_account
+business_account_user
+channel
+cud
+email_sender
+eraseflow
+eraseflow_link_cascade
+error
+event
 featurer
 featurer_injection
 featurer_param
